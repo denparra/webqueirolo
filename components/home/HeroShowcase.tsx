@@ -41,6 +41,7 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
     }, [])
 
     const active = canRotate && rotating && !hovered && !focused && !hidden
+    const showProgress = canRotate && motionAllowed
 
     useEffect(() => {
         if (!active) return
@@ -70,7 +71,14 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
             }}
         >
             <div className="relative">
-                <div aria-hidden="true" className="slant absolute -bottom-4 -top-4 -left-4 right-[30%] bg-primary-500 lg:-left-16" />
+                {/* Ambient glow taken from the car on display, so the stage changes colour with each unit. */}
+                <div key={unit.id} data-hero-glow aria-hidden="true" className="hero-glow pointer-events-none absolute -inset-6 overflow-hidden rounded-[2rem] lg:-inset-10">
+                    {unit.lqip ? (
+                        <span className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${unit.lqip})` }} />
+                    ) : (
+                        unit.image && <Image src={unit.image} alt="" fill sizes="96px" className="object-cover" />
+                    )}
+                </div>
 
                 <div className="relative overflow-hidden rounded-xl bg-white shadow-2xl">
                     <Link href={`/vehiculos/${unit.slug}`} className="group block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-primary-600">
@@ -114,8 +122,21 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
                 </div>
             </div>
 
+            {showProgress && (
+                <div data-hero-progress aria-hidden="true" className="mt-6 h-[3px] overflow-hidden rounded-full bg-gray-300">
+                    <span
+                        key={`${selected}-${active}`}
+                        className={`block h-full origin-left bg-primary-500 ${active ? 'hero-progress' : 'scale-x-0'}`}
+                        style={{ animationDuration: `${HERO_ROTATION_MS}ms` }}
+                    />
+                </div>
+            )}
+
             {units.length > 1 && (
-                <div className="mt-7 flex items-center gap-2 sm:gap-3">
+                <div className={`${showProgress ? 'mt-4' : 'mt-7'} flex items-center gap-2 sm:gap-3`}>
+                {showProgress && (
+                    <RotationToggle rotating={rotating} onToggle={() => setRotating((value) => !value)} />
+                )}
                 <div className="grid flex-1 grid-cols-4 gap-2 sm:gap-3" role="group" aria-label="Autos destacados en exhibición">
                     {units.map((option, index) => (
                         <button
@@ -134,9 +155,6 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
                         </button>
                     ))}
                 </div>
-                {canRotate && motionAllowed && (
-                    <RotationToggle rotating={rotating} onToggle={() => setRotating((value) => !value)} />
-                )}
                 </div>
             )}
         </div>

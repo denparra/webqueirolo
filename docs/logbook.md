@@ -10,6 +10,21 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261208-010
+
+| Campo           | Valor |
+|-----------------|-------|
+| **ID**          | LOG-20261208-010 |
+| **Fecha**       | 2026-12-08 |
+| **Tipo**        | ACTION |
+| **Contexto**    | El owner pidió reemplazar la franja roja inclinada detrás de la tarjeta de portada. Se mostraron 6 variantes en maqueta; eligió la recomendada (halo con la foto + barra de progreso). Rama `feat/hero-glow-progress`. |
+| **Acuerdo/resultado** | `HeroShowcase` ya no usa `.slant`: detrás de la tarjeta va un halo desenfocado del auto en exhibición (usa el `lqip` de Sanity, sin descargas extra; si falta, una imagen de 96 px) que cambia con cada auto. Bajo la tarjeta, una barra roja se llena en los 6 s de cada auto; se vacía al pausar y desaparece al elegir un auto o con movimiento reducido. El botón de pausa pasó a la izquierda de las miniaturas porque a 1440x900 el botón flotante de WhatsApp lo tapaba. |
+| **Impacto**     | Solo UI cliente de la portada. `.slant` sigue en uso en `PageHeader`. |
+| **Siguiente paso** | Push de `main` y despliegue solo con pedido y autorización del owner. |
+| **Referencias** | `__tests__/heroAutoplay.test.tsx` (+3); tsc, lint y 129 tests en verde; Playwright a 1440/390/320 sin scroll horizontal ni errores de consola. |
+
+---
+
 ### LOG-20261208-009
 
 | Campo           | Valor |

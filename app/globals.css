@@ -87,6 +87,34 @@
   }
 }
 
+/* Hero showroom backdrop: a blurred copy of the car on display, and the rotation timer. */
+.hero-glow {
+  filter: blur(48px) saturate(1.4);
+  opacity: 0.55;
+}
+
+@keyframes hero-glow-in {
+  from { opacity: 0; }
+  to { opacity: 0.55; }
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-glow {
+    animation: hero-glow-in 700ms ease-out;
+  }
+
+  .hero-progress {
+    animation-name: hero-progress;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+}
+
 /* Hero showroom: the chosen car is uncovered along the logo's slant. */
 @keyframes stage-reveal {
   from { clip-path: polygon(0 0, 0 0, -25% 100%, -25% 100%); }
