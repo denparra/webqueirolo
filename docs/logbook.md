@@ -10,6 +10,19 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261208-006
+
+| Campo | Valor |
+|---|---|
+| Fecha / Tipo | 2026-12-08 / ACTION |
+| Contexto | El owner pidió revisar responsive y móvil antes de integrar `feat/visual-showroom` a `main` y desplegar. |
+| Acuerdo/resultado | Ficha de vehículo: la grilla usa una columna fija en móvil (`grid-cols-1`); a 320 y 360 px el contenido medía 372 px y generaba scroll horizontal. Portada: la banda de cifras reduce el tamaño del valor bajo 360 px (desborde de 3 px a 320 px). Panel de filtros móvil: se cierra con Escape, bloquea el scroll del fondo, es `role="dialog"`, un solo título, botón «Ver N vehículos» fijo abajo y queda sobre el botón flotante de WhatsApp. Menú móvil: queda sobre el botón flotante, que tapaba «Consultar por WhatsApp». |
+| Impacto | Solo presentación en móvil; sin cambios de datos ni de contratos. |
+| Pruebas | `lint`, `tsc`, 18 suites / 118 tests y `build` correctos. Navegador: 22 rutas (6 páginas + 16 fichas) × 320/360/390/414/768/1024 px sin scroll horizontal ni errores de consola; filtros (Escape, bloqueo de scroll, aplicar SUV → `?category=suv`) y menú verificados a 320 px. |
+| Referencias | [ODD visual](../odd/tasks/visual-showroom-queirolo.md) (L16) |
+
+---
+
 ### LOG-20261208-005
 
 | Campo | Valor |

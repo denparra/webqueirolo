@@ -137,7 +137,7 @@ export default async function VehicleDetailPage({ params }: { params: { slug: st
                     </span>
                 </nav>
 
-                <div className="grid gap-6 lg:grid-cols-3 lg:grid-rows-[min-content_auto_1fr] lg:gap-x-8">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:grid-rows-[min-content_auto_1fr] lg:gap-x-8">
                     {/* Modelo y precio: primero en móvil, columna derecha en escritorio */}
                     <section className="rounded-xl border border-gray-200 border-t-4 border-t-gray-900 bg-white p-6 lg:col-start-3 lg:row-start-1">
                         <div className="flex items-start justify-between gap-3">
