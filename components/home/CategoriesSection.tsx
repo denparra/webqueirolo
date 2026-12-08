@@ -1,43 +1,33 @@
-import Link from 'next/link'
-import { FadeIn } from '@/components/animations/FadeIn'
+import { getVehicles } from '@/lib/vehicles'
+import { describeSanityError } from '@/lib/sanityErrors'
+import { getCategoryOptions, normalizeFilterValue } from '@/lib/vehicleFiltering'
+import { CategoryLinks, type CategoryTile } from './CategoryLinks'
 
-const categories = [
-  { name: 'SUV', slug: 'suv' },
-  { name: 'Sedan', slug: 'sedan' },
-  { name: 'Camioneta', slug: 'camioneta' },
-  { name: 'Hatchback', slug: 'hatchback' },
-  { name: 'Coupe', slug: 'coupe' },
-  { name: 'Comercial', slug: 'comercial' },
-]
+async function getCategoryTiles(): Promise<CategoryTile[]> {
+  try {
+    const vehicles = await getVehicles()
+    return getCategoryOptions(vehicles).map((option) => ({
+      ...option,
+      image: vehicles.find((vehicle) => normalizeFilterValue(vehicle.category) === option.slug)?.image,
+    }))
+  } catch (error) {
+    console.error('[CategoriesSection] Error cargando categorías:', describeSanityError(error))
+    return []
+  }
+}
 
-export function CategoriesSection() {
+export async function CategoriesSection() {
+  const tiles = await getCategoryTiles()
+
+  if (tiles.length === 0) {
+    return null
+  }
+
   return (
-    <section className="py-16 lg:py-20">
+    <section className="py-12 lg:py-16">
       <div className="container mx-auto px-4">
-        <FadeIn>
-          <div className="mb-8 text-center">
-            <h2 className="mb-3 text-3xl font-bold text-gray-900 lg:text-4xl">
-              Explora por Categoría
-            </h2>
-            <p className="mx-auto max-w-2xl text-lg text-gray-600">
-              Encuentra el vehículo ideal según tu estilo
-            </p>
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={0.1}>
-          <div className="flex flex-wrap justify-center gap-3">
-            {categories.map((cat) => (
-              <Link
-                key={cat.slug}
-                href="/vehiculos"
-                className="rounded-full border-2 border-gray-200 px-6 py-2.5 text-sm font-medium text-gray-700 transition-all duration-200 hover:border-primary-500 hover:bg-primary-50 hover:text-primary-600"
-              >
-                {cat.name}
-              </Link>
-            ))}
-          </div>
-        </FadeIn>
+        <h2 className="display mb-6 text-3xl text-gray-900 lg:text-4xl">Explora por categoría</h2>
+        <CategoryLinks options={tiles} />
       </div>
     </section>
   )
