@@ -21,8 +21,11 @@ interface VehicleFiltersProps {
     allVehicles: Vehicle[]
 }
 
+const VISIBLE_BRANDS = 5
+
 export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehicles = [] }: VehicleFiltersProps) {
     const [isOpen, setIsOpen] = useState(false)
+    const [showAllBrands, setShowAllBrands] = useState(false)
 
     // Compute filter options dynamically from actual vehicles
     const categoryOptions = useMemo(() => getCategoryOptions(allVehicles), [allVehicles])
@@ -168,7 +171,9 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
                 <div>
                     <label className="mb-3 block font-medium text-gray-900">Marca</label>
                     <div className="space-y-2">
-                        {brandOptions.map((brand) => (
+                        {brandOptions
+                            .filter((brand, index) => showAllBrands || index < VISIBLE_BRANDS || filters.brands.includes(brand.id))
+                            .map((brand) => (
                             <label key={brand.id} className="flex cursor-pointer items-center gap-2">
                                 <input
                                     type="checkbox"
@@ -181,6 +186,16 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
                             </label>
                         ))}
                     </div>
+                    {brandOptions.length > VISIBLE_BRANDS && (
+                        <button
+                            type="button"
+                            onClick={() => setShowAllBrands((value) => !value)}
+                            aria-expanded={showAllBrands}
+                            className="mt-3 text-sm font-medium text-gray-900 underline underline-offset-4 hover:text-primary-700"
+                        >
+                            {showAllBrands ? 'Ver menos marcas' : `Ver todas las marcas (${brandOptions.length})`}
+                        </button>
+                    )}
                 </div>
 
                 {/* Price Range */}

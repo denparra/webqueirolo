@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import { Card, CardContent } from '@/components/ui/card'
 import { PageHeader } from '@/components/shared/PageHeader'
-import { FadeIn } from '@/components/animations/FadeIn'
+import { StatsBar } from '@/components/home/StatsBar'
 import { SlideUp } from '@/components/animations/SlideUp'
-import { CheckCircleIcon, StarIcon } from '@heroicons/react/24/solid'
+import { CheckCircleIcon } from '@heroicons/react/24/solid'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -86,29 +86,18 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            {/* Stats Section */}
-            <section className="bg-primary-900 py-16 text-white">
-                <div className="container mx-auto px-4">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                        {[
-                            { number: '+60', label: 'Años de Experiencia' },
-                            { number: '+10.000', label: 'Familias Atendidas' },
-                            { number: '+10.000', label: 'Vehículos Vendidos' },
-                            { number: '~50', label: 'Vehículos en Stock' },
-                        ].map((stat, idx) => (
-                            <FadeIn key={idx} delay={idx * 0.1}>
-                                <div className="text-4xl md:text-5xl font-bold mb-2 text-primary-100">{stat.number}</div>
-                                <div className="text-sm md:text-base text-primary-200">{stat.label}</div>
-                            </FadeIn>
-                        ))}
-                    </div>
-                </div>
-            </section>
+            <StatsBar
+                items={[
+                    { value: '+60', label: 'Años de Experiencia' },
+                    { value: '+10.000', label: 'Familias Atendidas' },
+                    { value: '+10.000', label: 'Vehículos Vendidos' },
+                ]}
+            />
 
             {/* Guarantee Section */}
             <section className="py-16">
                 <div className="container mx-auto px-4">
-                    <div className="rounded-lg bg-primary-50 p-8">
+                    <div className="border-l-4 border-primary-500 bg-studio p-8">
                         <h2 className="mb-4 display text-3xl text-gray-900">Garantía Disponible</h2>
                         <p className="text-gray-700">
                             En Queirolo Autos trabajamos con GarantíaTotal.com, una empresa reconocida en protección de vehículos usados. La garantía cubre fallas mecánicas en sistemas importantes, incluye repuestos y mano de obra, y cuenta con red de talleres a nivel nacional.
@@ -132,7 +121,7 @@ export default function AboutPage() {
                         </div>
                     </SlideUp>
 
-                    <div className="grid md:grid-cols-3 gap-8">
+                    <div className={team.length === 1 ? 'mx-auto max-w-sm' : 'grid gap-8 md:grid-cols-3'}>
                         {team.map((member, idx) => (
                             <SlideUp key={idx} delay={idx * 0.2}>
                                 <Card className="overflow-hidden border-none shadow-lg hover:shadow-xl transition-shadow">
@@ -154,35 +143,6 @@ export default function AboutPage() {
                                         <h3 className="text-xl font-bold text-gray-900">{member.name}</h3>
                                         <p className="text-primary-600 font-medium">{member.role}</p>
                                         <p className="mt-3 text-sm text-gray-600">{member.bio}</p>
-                                    </CardContent>
-                                </Card>
-                            </SlideUp>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Testimonials */}
-            <section className="py-20">
-                <div className="container mx-auto px-4">
-                    <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Lo Que Dicen Nuestros Clientes</h2>
-                    <div className="grid md:grid-cols-3 gap-8">
-                        {[1, 2, 3].map((i) => (
-                            <SlideUp key={i} delay={i * 0.1}>
-                                <Card className="h-full">
-                                    <CardContent className="p-8 space-y-4">
-                                        <div className="flex gap-1">
-                                            {[1, 2, 3, 4, 5].map((s) => (
-                                                <StarIcon key={s} className="w-5 h-5 text-yellow-400" />
-                                            ))}
-                                        </div>
-                                        <p className="text-gray-600 italic">
-                                            &quot;Excelente atención y transparencia. Me explicaron todo con claridad y me acompañaron en el proceso.&quot;
-                                        </p>
-                                        <div>
-                                            <p className="font-bold text-gray-900">Cliente Satisfecho</p>
-                                            <p className="text-sm text-gray-500">Compró un auto seminuevo</p>
-                                        </div>
                                     </CardContent>
                                 </Card>
                             </SlideUp>

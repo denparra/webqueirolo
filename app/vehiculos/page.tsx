@@ -30,7 +30,14 @@ export default async function VehiculosPage() {
             <PageHeader
                 title="Nuestros vehículos"
                 description="Explora nuestro stock actual, seleccionado con estándares de calidad."
-            />
+            >
+                {!loadError && vehicles.length > 0 && (
+                    <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-gray-900">
+                        <span className="tabular-nums">{vehicles.length}</span>{' '}
+                        {vehicles.length === 1 ? 'auto disponible' : 'autos disponibles'}
+                    </p>
+                )}
+            </PageHeader>
 
             <div className="container mx-auto px-4 py-8">
                 <VehicleListingClient initialVehicles={vehicles} loadError={loadError} />

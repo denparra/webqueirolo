@@ -10,6 +10,20 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261208-004
+
+| Campo | Valor |
+|---|---|
+| Fecha / Tipo | 2026-12-08 / ACTION |
+| Contexto | El owner pidió aplicar las mejoras visuales recomendadas y rehacer el bloque final de la portada. |
+| Acuerdo/resultado | Menos rojo: cabeceras, cierre de portada, «Nosotros», servicios, contacto y simulador simplificados. Filtro de marcas plegable y control de precio/año con dos extremos. Se retiraron la cifra «~50 en stock» y los testimonios genéricos. |
+| Impacto | Solo interfaz pública; textos y cálculo del simulador sin cambios. No desplegado. |
+| Pruebas | `lint`, `tsc`, 109 tests; recorrido en navegador a 390 y 1440 px. |
+| Siguiente paso | Owner revisa y decide push. |
+| Referencias | [ODD visual](../odd/tasks/visual-showroom-queirolo.md) (L11–L12) |
+
+---
+
 ### LOG-20261208-003
 
 | Campo | Valor |

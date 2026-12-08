@@ -22,7 +22,7 @@ export function LoanCalculator({ initialPrice = 25000000, onRequestCredit }: Loa
     const result = calculateLoan(price, downPaymentPercent, term, annualRatePercent)
 
     return (
-        <div className="rounded-xl bg-white p-8 shadow-lg">
+        <div className="rounded-xl border border-gray-200 bg-white p-6 lg:p-8">
             <h3 className="mb-6 text-2xl font-bold text-gray-900">
                 Simula tu Cuota
             </h3>
@@ -65,7 +65,7 @@ export function LoanCalculator({ initialPrice = 25000000, onRequestCredit }: Loa
                                 step={5}
                                 className="flex-1"
                             />
-                            <span className="w-16 text-right text-lg font-semibold text-primary-600">
+                            <span className="w-16 text-right text-lg font-semibold tabular-nums text-gray-900">
                                 {downPaymentPercent}%
                             </span>
                         </div>
@@ -105,7 +105,7 @@ export function LoanCalculator({ initialPrice = 25000000, onRequestCredit }: Loa
                 </div>
 
                 {/* RIGHT: Results */}
-                <div className="space-y-4 rounded-lg bg-primary-50 p-6">
+                <div className="space-y-5 rounded-lg bg-studio p-6">
                     {/* Financing Amount */}
                     <div>
                         <p className="mb-1 text-sm text-gray-600">Monto a Financiar</p>
@@ -115,9 +115,9 @@ export function LoanCalculator({ initialPrice = 25000000, onRequestCredit }: Loa
                     </div>
 
                     {/* Monthly Payment (Primary Result) */}
-                    <div className="rounded-lg border-2 border-primary-500 bg-white p-6">
+                    <div className="border-y border-gray-300 py-5">
                         <p className="mb-1 text-sm text-gray-600">Cuota mensual referencial</p>
-                        <p className="text-5xl font-bold text-primary-600">
+                        <p className="display text-4xl tabular-nums text-primary-600 lg:text-5xl">
                             {formatCurrency(result.monthlyPayment)}
                         </p>
                     </div>
@@ -130,17 +130,23 @@ export function LoanCalculator({ initialPrice = 25000000, onRequestCredit }: Loa
                         </p>
                     </div>
 
-                    {/* Breakdown */}
-                    <div className="space-y-1 border-t border-gray-300 pt-4 text-sm">
-                        <div className="flex justify-between">
-                            <span className="text-gray-600">Capital:</span>
-                            <span className="font-medium">{formatCurrency(result.financingAmount)}</span>
+                    {/* Breakdown, folded by default */}
+                    <details className="group text-sm">
+                        <summary className="cursor-pointer list-none font-medium text-gray-900 underline underline-offset-4 [&::-webkit-details-marker]:hidden">
+                            <span className="group-open:hidden">Ver detalle</span>
+                            <span className="hidden group-open:inline">Ocultar detalle</span>
+                        </summary>
+                        <div className="mt-3 space-y-1">
+                            <div className="flex justify-between">
+                                <span className="text-gray-600">Capital:</span>
+                                <span className="font-medium">{formatCurrency(result.financingAmount)}</span>
+                            </div>
+                            <div className="flex justify-between">
+                                <span className="text-gray-600">Intereses:</span>
+                                <span className="font-medium">{formatCurrency(result.totalInterest)}</span>
+                            </div>
                         </div>
-                        <div className="flex justify-between">
-                            <span className="text-gray-600">Intereses:</span>
-                            <span className="font-medium">{formatCurrency(result.totalInterest)}</span>
-                        </div>
-                    </div>
+                    </details>
                 </div>
             </div>
 
