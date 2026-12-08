@@ -10,6 +10,18 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261208-007
+
+| Campo | Valor |
+|---|---|
+| Fecha / Tipo | 2026-12-08 / ACTION |
+| Contexto | El owner autorizó desplegar en producción la vitrina visual ya integrada en `main`. |
+| Acuerdo/resultado | `feat/visual-showroom` integrada en `main` (`868141e`) y publicada. Imagen construida con `build-destino` (run 48141454016) y desplegada en el VPS con `deploy-app sitio sha256:148f69b0…9875`; contenedor healthy. |
+| Pruebas | Desde fuera: `/api/health` `{"ok":true}`; páginas principales, `/vehiculos?cuotaMax=350000` y `/sitemap.xml` 200; versión nueva visible; 320 y 390 px sin scroll horizontal ni errores de consola. |
+| Vuelta atrás | `deploy-app sitio "$(cat /srv/apps/sitio/.deploy/previous)"` (anterior `sha256:7b35343d…2905`). Detalle del servidor en la bitácora del VPS (28q). |
+
+---
+
 ### LOG-20261208-006
 
 | Campo | Valor |
