@@ -2,21 +2,14 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { MapPinIcon } from '@heroicons/react/24/outline'
+import { TruckIcon } from '@heroicons/react/24/outline'
 import type { FeaturedVehicle } from '@/lib/featured-vehicles'
 import siteConfig from '@/config'
+import { formatCurrency, formatKilometers } from '@/lib/utils'
 
 interface FeaturedVehicleCardProps {
   vehicle: FeaturedVehicle
   priority?: boolean
-}
-
-function formatPrice(price: number): string {
-  return price.toLocaleString('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 })
-}
-
-function formatKm(km: number): string {
-  return km.toLocaleString('es-CL') + ' km'
 }
 
 export function FeaturedVehicleCard({ vehicle, priority = false }: FeaturedVehicleCardProps) {
@@ -27,7 +20,7 @@ export function FeaturedVehicleCard({ vehicle, priority = false }: FeaturedVehic
   return (
     <Link
       href={`/vehiculos/${vehicle.slug}`}
-      className="group block overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:border-primary-400 hover:shadow-lg"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
     >
       {/* Image */}
       <div className="relative aspect-[4/3] overflow-hidden bg-gray-50">
@@ -61,9 +54,9 @@ export function FeaturedVehicleCard({ vehicle, priority = false }: FeaturedVehic
       </div>
 
       {/* Content */}
-      <div className="p-4">
+      <div className="flex flex-1 flex-col border-t-4 border-gray-900 p-4 transition-colors group-hover:border-primary-500">
         {/* Title + version/year */}
-        <h3 className="text-base font-bold text-gray-900 leading-snug">
+        <h3 className="display text-base text-gray-900">
           {vehicle.brand} {vehicle.model}
         </h3>
         <p className="mb-3 text-sm text-gray-500">
@@ -71,10 +64,10 @@ export function FeaturedVehicleCard({ vehicle, priority = false }: FeaturedVehic
         </p>
 
         {/* Specs row — km + transmisión (año ya está arriba) */}
-        <div className="mb-3 flex items-center gap-2 text-xs text-gray-500">
+        <div className="mb-3 flex items-center gap-2 text-xs tabular-nums text-gray-600">
           <span className="flex items-center gap-1">
-            <MapPinIcon className="h-3.5 w-3.5 shrink-0" />
-            {formatKm(vehicle.km)}
+            <TruckIcon className="h-3.5 w-3.5 shrink-0" />
+            {formatKilometers(vehicle.km)}
           </span>
           {vehicle.transmission && (
             <>
@@ -85,11 +78,11 @@ export function FeaturedVehicleCard({ vehicle, priority = false }: FeaturedVehic
         </div>
 
         {/* Price */}
-        <div className="flex items-end justify-between border-t border-gray-100 pt-3">
+        <div className="mt-auto flex items-end justify-between border-t border-gray-100 pt-3">
           <div>
-            <p className="text-xl font-bold text-primary-600 leading-none">{formatPrice(vehicle.price)}</p>
-            <p className="mt-0.5 text-xs text-gray-400">
-              Desde aprox. {formatPrice(vehicle.monthlyPayment)}/mes
+            <p className="display text-2xl tabular-nums text-primary-700">{formatCurrency(vehicle.price)}</p>
+            <p className="mt-1 text-xs text-gray-500">
+              Desde aprox. {formatCurrency(vehicle.monthlyPayment)}/mes
               <span className="block text-[11px] leading-tight">{siteConfig.loanSimulation.disclaimerShort}</span>
             </p>
           </div>

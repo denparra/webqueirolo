@@ -24,6 +24,7 @@ const config: Config = {
     },
     extend: {
       colors: {
+        studio: '#EEF0F2', // Backdrop behind vehicle photos
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
@@ -35,11 +36,12 @@ const config: Config = {
           200: '#FECACA',
           300: '#FCA5A5',
           400: '#F87171',
-          500: '#E63946', // Main brand color
-          600: '#D62828',
-          700: '#B91C1C',
-          800: '#991B1B',
-          900: '#7F1D1D',
+          500: '#EB0404', // Logo red, sampled from the logo file
+          action: '#C40303', // Buttons with white text (contrast 6:1)
+          600: '#D40404',
+          700: '#B00303',
+          800: '#8F0202',
+          900: '#6B0202',
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
         },
@@ -86,6 +88,7 @@ const config: Config = {
         '2xl': '24px',
       },
       fontFamily: {
+        display: ['var(--font-display)', 'Inter', 'sans-serif'],
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
       },
       fontSize: {

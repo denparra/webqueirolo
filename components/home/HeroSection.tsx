@@ -1,54 +1,44 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
 import { ArrowRightIcon } from '@heroicons/react/24/outline'
-import { StatsBar } from './StatsBar'
+import { getFeaturedVehicles } from '@/lib/featured-vehicles'
 import siteConfig from '@/config'
+import { HeroShowcase } from './HeroShowcase'
+import { StatsBar } from './StatsBar'
 
-export function HeroSection() {
+export async function HeroSection() {
+  const vehicles = await getFeaturedVehicles()
+
   return (
-    <section className="relative flex min-h-[70vh] items-end overflow-hidden lg:min-h-[80vh]">
-      {/* Background image */}
-      <Image
-        src="/images/showroom.jpg"
-        alt="Queirolo Autos showroom"
-        fill
-        priority
-        className="object-cover"
-        sizes="100vw"
-        quality={85}
-      />
-
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
-
-      {/* Content */}
-      <div className="container relative z-10 mx-auto px-4 pb-8 pt-32 lg:pb-12">
-        <div className="mx-auto max-w-3xl text-center">
-          <h1 className="mb-6 text-4xl font-bold leading-tight text-white lg:text-6xl">
-            Queirolo Autos: Tu próximo auto con la confianza de siempre
-          </h1>
-          <p className="mb-8 text-lg text-gray-200 lg:text-xl">
-            {siteConfig.company.tagline}
-          </p>
-          <div className="mb-10 flex flex-col items-center justify-center space-y-4 sm:flex-row sm:space-x-4 sm:space-y-0">
-            <Button size="lg" asChild>
-              <Link href="/vehiculos">
-                Ver Vehículos
-                <ArrowRightIcon className="ml-2 h-5 w-5" />
+    <>
+      <section className="overflow-hidden bg-studio">
+        <div className="container mx-auto grid items-center gap-12 px-4 py-10 lg:grid-cols-12 lg:gap-10 lg:py-9">
+          <div className={vehicles.length > 0 ? 'lg:col-span-5' : 'lg:col-span-8'}>
+            <h1 className="display text-4xl text-gray-900 sm:text-5xl xl:text-6xl">
+              <span className="mb-3 block font-sans text-base font-semibold not-italic tracking-normal text-primary-700">
+                Queirolo Autos
+              </span>
+              Tu próximo auto, con la confianza de siempre
+            </h1>
+            <p className="mt-5 max-w-md text-lg text-gray-600">{siteConfig.company.tagline}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/vehiculos" className="btn-action min-h-[52px] px-8 text-base">
+                Ver vehículos
+                <ArrowRightIcon className="h-5 w-5" aria-hidden="true" />
               </Link>
-            </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 hover:text-white" asChild>
-              <Link href="/nosotros">
-                Conocer Nuestra Historia
+              <Link href="/nosotros" className="font-semibold text-gray-900 underline decoration-primary-500 decoration-2 underline-offset-4 hover:text-primary-700">
+                Conoce nuestra historia
               </Link>
-            </Button>
+            </div>
           </div>
-        </div>
 
-        {/* Stats bar at the bottom */}
-        <StatsBar />
-      </div>
-    </section>
+          {vehicles.length > 0 && (
+            <div className="lg:col-span-7">
+              <HeroShowcase vehicles={vehicles} />
+            </div>
+          )}
+        </div>
+      </section>
+      <StatsBar />
+    </>
   )
 }

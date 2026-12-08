@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { VehicleFilters as Filters, Vehicle } from '@/lib/types'
 import {
     DEFAULT_VEHICLE_FILTERS,
@@ -9,6 +9,8 @@ import {
     VEHICLE_FILTERS_YEAR_MAX_DEFAULT,
 } from '@/lib/constants/vehicleFilters'
 import { formatCurrency } from '@/lib/utils'
+import { getCategoryOptions, getPaymentOptions } from '@/lib/vehicleFiltering'
+import siteConfig from '@/config'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { XMarkIcon, FunnelIcon } from '@heroicons/react/24/outline'
@@ -20,10 +22,31 @@ interface VehicleFiltersProps {
     allVehicles: Vehicle[]
 }
 
+const VISIBLE_BRANDS = 5
+
 export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehicles = [] }: VehicleFiltersProps) {
     const [isOpen, setIsOpen] = useState(false)
+    const [showAllBrands, setShowAllBrands] = useState(false)
+
+    // Mobile drawer: close on Escape and keep the page behind it from scrolling.
+    useEffect(() => {
+        if (!isOpen) return
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setIsOpen(false)
+        }
+        const previousOverflow = document.body.style.overflow
+        document.body.style.overflow = 'hidden'
+        window.addEventListener('keydown', onKeyDown)
+        return () => {
+            document.body.style.overflow = previousOverflow
+            window.removeEventListener('keydown', onKeyDown)
+        }
+    }, [isOpen])
 
     // Compute filter options dynamically from actual vehicles
+    const categoryOptions = useMemo(() => getCategoryOptions(allVehicles), [allVehicles])
+    const paymentOptions = useMemo(() => getPaymentOptions(allVehicles), [allVehicles])
+
     const brandOptions = useMemo(() => {
         if (!allVehicles || !allVehicles.length) return []
         const brands = Array.from(new Set(allVehicles.map((v) => v.brand)))
@@ -70,6 +93,13 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
             .filter((opt) => opt.count > 0)
     }, [allVehicles])
 
+    const toggleCategory = (slug: string) => {
+        const categories = filters.categories.includes(slug)
+            ? filters.categories.filter((c) => c !== slug)
+            : [...filters.categories, slug]
+        onFiltersChange({ ...filters, categories })
+    }
+
     const toggleBrand = (brandId: string) => {
         const newBrands = filters.brands.includes(brandId)
             ? filters.brands.filter((b) => b !== brandId)
@@ -93,18 +123,21 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
 
     const clearAllFilters = () => {
         onFiltersChange({
+            categories: [],
             brands: [],
             priceMin: DEFAULT_VEHICLE_FILTERS.priceMin,
             priceMax: DEFAULT_VEHICLE_FILTERS.priceMax,
             yearMin: DEFAULT_VEHICLE_FILTERS.yearMin,
             yearMax: VEHICLE_FILTERS_YEAR_MAX_DEFAULT,
             kmMax: DEFAULT_VEHICLE_FILTERS.kmMax,
+            paymentMax: 0,
             transmissions: [],
             fuelTypes: [],
         })
     }
 
     const hasActiveFilters =
+        filters.categories.length > 0 ||
         filters.brands.length > 0 ||
         filters.transmissions.length > 0 ||
         filters.fuelTypes.length > 0 ||
@@ -112,16 +145,17 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
         filters.priceMax !== DEFAULT_VEHICLE_FILTERS.priceMax ||
         filters.yearMin !== DEFAULT_VEHICLE_FILTERS.yearMin ||
         filters.yearMax !== VEHICLE_FILTERS_YEAR_MAX_DEFAULT ||
-        filters.kmMax !== DEFAULT_VEHICLE_FILTERS.kmMax
+        filters.kmMax !== DEFAULT_VEHICLE_FILTERS.kmMax ||
+        filters.paymentMax !== 0
 
     const filterContent = (
         <>
-            <div className="mb-6 flex items-center justify-between">
-                <h2 className="text-xl font-semibold text-gray-900">Filtrar Resultados</h2>
+            <div className="mb-6 flex items-baseline justify-between gap-3">
+                <h2 className="display hidden text-xl text-gray-900 md:block">Filtrar resultados</h2>
                 {hasActiveFilters && (
                     <button
                         onClick={clearAllFilters}
-                        className="text-sm font-medium text-primary-600 hover:text-primary-700"
+                        className="ml-auto shrink-0 whitespace-nowrap text-sm font-medium text-gray-700 underline underline-offset-4 hover:text-gray-900"
                     >
                         Limpiar Todo
                     </button>
@@ -129,11 +163,65 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
             </div>
 
             <div className="space-y-6">
+                {/* Category Filter */}
+                {categoryOptions.length > 0 && (
+                    <fieldset>
+                        <legend className="mb-3 block font-medium text-gray-900">Categoría</legend>
+                        <div className="flex flex-wrap gap-2">
+                            {categoryOptions.map((category) => (
+                                <label
+                                    key={category.slug}
+                                    className="cursor-pointer rounded-full border border-gray-300 px-3 py-1.5 text-sm text-gray-700 transition-colors has-[:checked]:border-gray-900 has-[:checked]:bg-gray-900 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-600 has-[:focus-visible]:ring-offset-2"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={filters.categories.includes(category.slug)}
+                                        onChange={() => toggleCategory(category.slug)}
+                                        className="sr-only"
+                                    />
+                                    {category.label} ({category.count})
+                                </label>
+                            ))}
+                        </div>
+                    </fieldset>
+                )}
+
+                {/* Monthly payment filter */}
+                {paymentOptions.length > 0 && (
+                    <fieldset>
+                        <legend className="mb-1 block font-medium text-gray-900">Cuota mensual</legend>
+                        <p className="mb-3 text-xs text-gray-500">{siteConfig.loanSimulation.disclaimerShort}</p>
+                        <div className="flex flex-wrap gap-2">
+                            {paymentOptions.map((option) => (
+                                <label
+                                    key={option.value}
+                                    className="cursor-pointer rounded-full border border-gray-300 px-3 py-1.5 text-sm tabular-nums text-gray-700 transition-colors has-[:checked]:border-gray-900 has-[:checked]:bg-gray-900 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-600 has-[:focus-visible]:ring-offset-2"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={filters.paymentMax === option.value}
+                                        onChange={() =>
+                                            onFiltersChange({
+                                                ...filters,
+                                                paymentMax: filters.paymentMax === option.value ? 0 : option.value,
+                                            })
+                                        }
+                                        className="sr-only"
+                                    />
+                                    Hasta {formatCurrency(option.value)} ({option.count})
+                                </label>
+                            ))}
+                        </div>
+                    </fieldset>
+                )}
+
                 {/* Brand Filter */}
                 <div>
                     <label className="mb-3 block font-medium text-gray-900">Marca</label>
                     <div className="space-y-2">
-                        {brandOptions.map((brand) => (
+                        {brandOptions
+                            .filter((brand, index) => showAllBrands || index < VISIBLE_BRANDS || filters.brands.includes(brand.id))
+                            .map((brand) => (
                             <label key={brand.id} className="flex cursor-pointer items-center gap-2">
                                 <input
                                     type="checkbox"
@@ -146,6 +234,16 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
                             </label>
                         ))}
                     </div>
+                    {brandOptions.length > VISIBLE_BRANDS && (
+                        <button
+                            type="button"
+                            onClick={() => setShowAllBrands((value) => !value)}
+                            aria-expanded={showAllBrands}
+                            className="mt-3 text-sm font-medium text-gray-900 underline underline-offset-4 hover:text-primary-700"
+                        >
+                            {showAllBrands ? 'Ver menos marcas' : `Ver todas las marcas (${brandOptions.length})`}
+                        </button>
+                    )}
                 </div>
 
                 {/* Price Range */}
@@ -242,7 +340,7 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
             </div>
 
             {/* Apply Button (Mobile) */}
-            <div className="mt-6 md:hidden">
+            <div className="sticky -bottom-6 -mx-6 -mb-6 mt-6 border-t border-gray-200 bg-white px-6 py-4 md:hidden">
                 <Button variant="default" className="w-full" onClick={() => setIsOpen(false)}>
                     Ver {resultCount} Vehículos
                 </Button>
@@ -265,19 +363,26 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
             </div>
 
             {/* Desktop Sidebar */}
-            <aside className="hidden w-full rounded-lg bg-white p-6 shadow md:block md:w-80">
+            <aside className="hidden w-full self-start rounded-xl border border-gray-200 bg-white p-6 md:block md:w-72 md:shrink-0">
                 {filterContent}
             </aside>
 
             {/* Mobile Drawer */}
             {isOpen && (
-                <div className="fixed inset-0 z-50 md:hidden">
+                <div
+                    className="fixed inset-0 z-[60] md:hidden"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="mobile-filters-title"
+                >
                     <div className="absolute inset-0 bg-black/50" onClick={() => setIsOpen(false)} />
-                    <div className="absolute bottom-0 left-0 right-0 max-h-[90vh] overflow-y-auto rounded-t-2xl bg-white p-6">
-                        <div className="mb-4 flex items-center justify-between">
-                            <h2 className="text-xl font-semibold">Filtros</h2>
+                    <div className="absolute bottom-0 left-0 right-0 max-h-[90vh] overflow-y-auto overscroll-contain rounded-t-2xl bg-white p-6">
+                        <div className="mb-2 flex items-center justify-between">
+                            <h2 id="mobile-filters-title" className="display text-xl text-gray-900">Filtros</h2>
                             <button
+                                type="button"
                                 onClick={() => setIsOpen(false)}
+                                aria-label="Cerrar filtros"
                                 className="rounded-full p-2 hover:bg-gray-100"
                             >
                                 <XMarkIcon className="h-6 w-6" />

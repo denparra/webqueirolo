@@ -15,22 +15,22 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-40 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80" role="banner">
         {/* Top Bar - Hidden on mobile */}
-        <div className="hidden border-b bg-gray-50 lg:block" aria-label="Información de contacto">
+        <div className="hidden bg-gray-900 lg:block" aria-label="Información de contacto">
           <div className="container mx-auto px-4">
             <div className="flex h-10 items-center justify-between text-sm">
-              <div className="flex items-center space-x-6 text-gray-600">
+              <div className="flex items-center space-x-6 text-gray-300">
                 <div className="flex items-center space-x-2">
                   <ClockIcon className="h-4 w-4" aria-hidden="true" />
                   <span suppressHydrationWarning>{siteConfig.businessHours.weekdays} | {siteConfig.businessHours.saturday}</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <PhoneIcon className="h-4 w-4" aria-hidden="true" />
-                  <a href={`tel:${siteConfig.contact.whatsapp}`} className="hover:text-primary-600" aria-label={`Llamar al ${siteConfig.contact.whatsappDisplay}`}>
+                  <a href={`tel:${siteConfig.contact.whatsapp}`} className="hover:text-white" aria-label={`Llamar al ${siteConfig.contact.whatsappDisplay}`}>
                     {siteConfig.contact.whatsappDisplay}
                   </a>
                 </div>
               </div>
-              <address className="text-gray-600 not-italic">
+              <address className="text-gray-300 not-italic">
                 <span>{siteConfig.contact.address.displayAddress}</span>
               </address>
             </div>

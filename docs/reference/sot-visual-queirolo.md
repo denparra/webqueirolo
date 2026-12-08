@@ -24,6 +24,18 @@
 | [Portada](../../components/home/HeroSection.tsx): fotografía, degradado y dos llamadas a la acción. [Servicios](../../app/servicios/page.tsx): encabezado claro. [Contacto](../../app/contacto/page.tsx): cabecera con degradado y formulario con radio grande y sombra intensa. | No es necesario que todas las páginas sean iguales; lo que falta es una regla para decidir cuándo una superficie merece ese énfasis. | Reservar el tratamiento fotográfico para exhibición e historia. En páginas de tarea, usar encabezado corto, borde fino y una sola acción dominante. |
 | [FadeIn](../../components/animations/FadeIn.tsx) y [SlideUp](../../components/animations/SlideUp.tsx) parten de contenido invisible y animan al entrar en vista. El [CSS global](../../app/globals.css) sí contempla movimiento reducido para animaciones y transiciones CSS. | Ya hay movimiento. La política CSS por sí sola no demuestra qué verá una persona cuando intervienen los componentes de animación. | No ocultar información esencial al cargar. Definir la variante sin desplazamiento también en los componentes y comprobarla en navegador. |
 
+## Estado de implementación (8 dic, rama `feat/visual-showroom`, sin desplegar)
+
+| Punto de «Qué conservar y qué corregir» | Estado |
+|---|---|
+| Tarjetas de portada y catálogo | Resuelto: mismo lenguaje visual; en catálogo, sin zoom y con acciones separadas. |
+| Acciones y ampliación que dependían del puntero | Resuelto: guardar, comparar y ampliar siempre visibles y alcanzables con teclado. |
+| Tratamiento de encabezados | Resuelto: cabecera común en páginas de tarea; la fotografía queda para exhibición e historia. El formulario de contacto conserva su estilo. |
+| Contenido oculto por las animaciones | Resuelto: visible sin JavaScript y con movimiento reducido. |
+| Continuidad fotográfica entre tarjeta y ficha | Pendiente: depende de la migración de Next (S7 del ODD). |
+
+Detalle, evidencia y observaciones abiertas: [log del ODD](../../odd/tasks/visual-showroom-queirolo.md#log).
+
 ## Cómo se vería el recorrido
 
 **Portada — descubrir.** En escritorio, componer un primer plano asimétrico: titular breve y acceso al inventario a un lado; una fotografía amplia al otro, sin texto sobre la carrocería. Dejar el segundo enlace como texto, no como otro botón de igual peso. En móvil, titular y acción antes de la foto, sin exigir una pantalla completa de desplazamiento para llegar a destacados. Usar material propio autorizado; no presentar un auto ilustrativo como disponible.

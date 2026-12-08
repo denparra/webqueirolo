@@ -44,12 +44,15 @@ export interface VehicleSpecs {
 
 // Filter Types
 export interface VehicleFilters {
+  categories: string[]
   brands: string[]
   priceMin: number
   priceMax: number
   yearMin: number
   yearMax: number
   kmMax: number
+  /** Maximum reference monthly payment; 0 means no limit. */
+  paymentMax: number
   transmissions: string[]
   fuelTypes: string[]
 }

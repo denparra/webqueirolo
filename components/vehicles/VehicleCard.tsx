@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Vehicle } from '@/lib/types'
 import { useState, useEffect } from 'react'
 import { formatCurrency, formatKilometers, getWhatsAppUrl } from '@/lib/utils'
+import { getVehicleInquiryMessage } from '@/lib/vehicleWhatsApp'
 import siteConfig from '@/config'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -26,10 +27,7 @@ interface VehicleCardProps {
 }
 
 export function VehicleCard({ vehicle, priority = false }: VehicleCardProps) {
-    const whatsappUrl = getWhatsAppUrl(
-        siteConfig.contact.whatsapp,
-        `Hola, me interesa el ${vehicle.brand} ${vehicle.model}${vehicle.version ? ` ${vehicle.version}` : ''} ${vehicle.year}`
-    )
+    const whatsappUrl = getWhatsAppUrl(siteConfig.contact.whatsapp, getVehicleInquiryMessage(vehicle))
 
     // Favorites Store
     const { isFavorite, toggleFavorite } = useFavorites()
@@ -60,14 +58,14 @@ export function VehicleCard({ vehicle, priority = false }: VehicleCardProps) {
     }
 
     return (
-        <Card className="group overflow-hidden border border-gray-200 shadow-sm transition-all duration-300 hover:border-primary-400 hover:shadow-lg">
+        <Card className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 shadow-none transition-shadow duration-300 hover:shadow-xl">
             {/* Image Section */}
-            <div className="relative aspect-[4/3] overflow-hidden bg-gray-50">
+            <div className="relative aspect-[4/3] overflow-hidden bg-studio">
                 <Image
                     src={vehicle.image}
                     alt={`${vehicle.brand} ${vehicle.model}${vehicle.version ? ` ${vehicle.version}` : ''} ${vehicle.year}`}
                     fill
-                    className="object-contain transition-transform duration-300 group-hover:scale-105"
+                    className="object-contain"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     priority={priority}
                     placeholder={vehicle.lqip ? 'blur' : undefined}
@@ -82,12 +80,14 @@ export function VehicleCard({ vehicle, priority = false }: VehicleCardProps) {
                 )}
                 <VehicleStatusBadge status={vehicle.status} className="absolute left-3 top-3 shadow" />
 
-                {/* Quick Actions (show on hover) */}
-                <div className="absolute top-3 right-3 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                {/* Quick Actions: always visible so touch and keyboard users find them */}
+                <div className="absolute top-3 right-3 flex gap-1.5">
                     <button
+                        type="button"
                         onClick={handleFavoriteClick}
-                        className="w-9 h-9 bg-white/95 backdrop-blur-sm rounded-full flex items-center justify-center shadow hover:bg-white hover:text-red-500 transition-colors"
-                        aria-label="Agregar a favoritos"
+                        className="w-10 h-10 bg-white/95 backdrop-blur-sm rounded-full flex items-center justify-center shadow hover:bg-white hover:text-red-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
+                        aria-pressed={mounted && isFav}
+                        aria-label={mounted && isFav ? 'Quitar de favoritos' : 'Agregar a favoritos'}
                     >
                         {mounted && isFav ? (
                             <HeartIconSolid className="w-5 h-5 text-red-500" />
@@ -96,9 +96,11 @@ export function VehicleCard({ vehicle, priority = false }: VehicleCardProps) {
                         )}
                     </button>
                     <button
+                        type="button"
                         onClick={handleCompareClick}
-                        className={`w-9 h-9 backdrop-blur-sm rounded-full flex items-center justify-center shadow hover:bg-white transition-colors ${isComparing ? 'bg-primary-500 text-white hover:bg-primary-600' : 'bg-white/95 hover:text-primary-600'}`}
-                        aria-label="Comparar vehículo"
+                        className={`w-10 h-10 backdrop-blur-sm rounded-full flex items-center justify-center shadow transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 ${isComparing ? 'bg-gray-900 text-white hover:bg-gray-700' : 'bg-white/95 hover:bg-white hover:text-primary-600'}`}
+                        aria-pressed={isComparing}
+                        aria-label={isComparing ? 'Quitar del comparador' : 'Agregar al comparador'}
                     >
                         <ArrowsRightLeftIcon className="w-5 h-5" />
                     </button>
@@ -106,9 +108,9 @@ export function VehicleCard({ vehicle, priority = false }: VehicleCardProps) {
             </div>
 
             {/* Content */}
-            <CardContent className="p-4">
+            <CardContent className="flex flex-1 flex-col border-t-4 border-gray-900 p-4">
                 {/* Brand + Model */}
-                <h3 className="mb-0.5 text-base font-bold text-gray-900 leading-snug">
+                <h3 className="display mb-1 text-base text-gray-900">
                     {vehicle.brand} {vehicle.model}
                 </h3>
 
@@ -118,7 +120,7 @@ export function VehicleCard({ vehicle, priority = false }: VehicleCardProps) {
                 </p>
 
                 {/* Specs — km + transmisión (año ya está arriba) */}
-                <div className="mb-3 flex items-center gap-3 text-xs text-gray-500">
+                <div className="mb-3 flex items-center gap-3 text-xs tabular-nums text-gray-600">
                     <span className="flex items-center gap-1">
                         <TruckIcon className="h-3.5 w-3.5 shrink-0" />
                         {formatKilometers(vehicle.km)}
@@ -134,23 +136,23 @@ export function VehicleCard({ vehicle, priority = false }: VehicleCardProps) {
                     )}
                 </div>
 
-                <div className="border-t border-gray-100 pt-3">
+                <div className="mt-auto border-t border-gray-100 pt-3">
                     {/* Price */}
-                    <p className="text-xl font-bold text-primary-600 leading-none">
+                    <p className="display text-2xl tabular-nums text-primary-700">
                         {formatCurrency(vehicle.price)}
                     </p>
-                    <p className="mt-0.5 mb-3 text-xs text-gray-400">
+                    <p className="mt-1 mb-3 text-xs text-gray-500">
                         Desde aprox. {formatCurrency(vehicle.monthlyPayment)}/mes
-                        <span className="block text-[11px] leading-tight text-gray-400">
+                        <span className="block text-[11px] leading-tight text-gray-500">
                             {siteConfig.loanSimulation.disclaimerShort}
                         </span>
                     </p>
 
                     {/* Actions */}
                     <div className="flex gap-2">
-                        <Button variant="primary" className="flex-1 text-sm" asChild>
-                            <Link href={`/vehiculos/${vehicle.slug}`}>Ver Vehículo</Link>
-                        </Button>
+                        <Link href={`/vehiculos/${vehicle.slug}`} className="btn-action flex-1">
+                            Ver Vehículo
+                        </Link>
                         <Button
                             variant="secondary"
                             size="icon"

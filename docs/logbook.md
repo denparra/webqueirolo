@@ -10,6 +10,62 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261208-006
+
+| Campo | Valor |
+|---|---|
+| Fecha / Tipo | 2026-12-08 / ACTION |
+| Contexto | El owner pidió revisar responsive y móvil antes de integrar `feat/visual-showroom` a `main` y desplegar. |
+| Acuerdo/resultado | Ficha de vehículo: la grilla usa una columna fija en móvil (`grid-cols-1`); a 320 y 360 px el contenido medía 372 px y generaba scroll horizontal. Portada: la banda de cifras reduce el tamaño del valor bajo 360 px (desborde de 3 px a 320 px). Panel de filtros móvil: se cierra con Escape, bloquea el scroll del fondo, es `role="dialog"`, un solo título, botón «Ver N vehículos» fijo abajo y queda sobre el botón flotante de WhatsApp. Menú móvil: queda sobre el botón flotante, que tapaba «Consultar por WhatsApp». |
+| Impacto | Solo presentación en móvil; sin cambios de datos ni de contratos. |
+| Pruebas | `lint`, `tsc`, 18 suites / 118 tests y `build` correctos. Navegador: 22 rutas (6 páginas + 16 fichas) × 320/360/390/414/768/1024 px sin scroll horizontal ni errores de consola; filtros (Escape, bloqueo de scroll, aplicar SUV → `?category=suv`) y menú verificados a 320 px. |
+| Referencias | [ODD visual](../odd/tasks/visual-showroom-queirolo.md) (L16) |
+
+---
+
+### LOG-20261208-005
+
+| Campo | Valor |
+|---|---|
+| Fecha / Tipo | 2026-12-08 / ACTION |
+| Contexto | El owner aprobó unificar la identidad visual y agregar funciones de valor. |
+| Acuerdo/resultado | Rojo del logo (`#EB0404`) como color de marca, botones planos, WhatsApp uniforme, títulos en Archivo, una acción principal en la ficha, filtro por cuota mensual y mensajes de WhatsApp con precio y enlace. Protocolo de fotos documentado. |
+| Impacto | Sitio público; `/admin` hereda el rojo nuevo y los botones planos. No desplegado. |
+| Pruebas | `lint`, `tsc`, 118 tests y `build` correctos; recorrido en navegador a 390 y 1440 px. |
+| Pendiente | Reseñas de Google e inspección por auto: requieren datos o decisión del owner (ODD L15). |
+| Referencias | [ODD visual](../odd/tasks/visual-showroom-queirolo.md) (L13–L15), [protocolo de fotos](reference/protocolo-fotos.md) |
+
+---
+
+### LOG-20261208-004
+
+| Campo | Valor |
+|---|---|
+| Fecha / Tipo | 2026-12-08 / ACTION |
+| Contexto | El owner pidió aplicar las mejoras visuales recomendadas y rehacer el bloque final de la portada. |
+| Acuerdo/resultado | Menos rojo: cabeceras, cierre de portada, «Nosotros», servicios, contacto y simulador simplificados. Filtro de marcas plegable y control de precio/año con dos extremos. Se retiraron la cifra «~50 en stock» y los testimonios genéricos. |
+| Impacto | Solo interfaz pública; textos y cálculo del simulador sin cambios. No desplegado. |
+| Pruebas | `lint`, `tsc`, 109 tests; recorrido en navegador a 390 y 1440 px. |
+| Siguiente paso | Owner revisa y decide push. |
+| Referencias | [ODD visual](../odd/tasks/visual-showroom-queirolo.md) (L11–L12) |
+
+---
+
+### LOG-20261208-003
+
+| Campo | Valor |
+|---|---|
+| Fecha / Tipo | 2026-12-08 / ACTION |
+| Contexto | El owner pidió integrar los documentos en `main`, implementar el plan visual en una rama y verificarlo. |
+| Acuerdo/resultado | Rama `feat/visual-showroom`: filtro por categoría, portada «pista de exhibición», tarjetas, galería seleccionable, cabeceras y ficha en dos columnas, animaciones que no ocultan contenido. Corregida la desincronización entre URL y filtros. |
+| Impacto | Solo interfaz pública. Sin cambios de dependencias, datos de Sanity, `/admin` ni simulador. No desplegado. |
+| Pruebas | `lint`, `tsc`, 101 tests y `build` correctos; recorrido en navegador a 390 y 1440 px. Límites en el log del ODD (L9). |
+| Riesgo / vuelta atrás | Sin datos involucrados: basta no integrar la rama o revertir sus commits. |
+| Siguiente paso | Owner revisa y decide push. Observaciones abiertas en L10. |
+| Referencias | [ODD visual](../odd/tasks/visual-showroom-queirolo.md), [SOT visual](reference/sot-visual-queirolo.md) |
+
+---
+
 ### LOG-20261208-002
 
 | Campo | Valor |

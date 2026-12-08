@@ -13,6 +13,7 @@ interface FadeInProps {
 export function FadeIn({ children, delay = 0, duration = 0.5, className = '' }: FadeInProps) {
     return (
         <motion.div
+            data-motion-reveal=""
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-50px" }}

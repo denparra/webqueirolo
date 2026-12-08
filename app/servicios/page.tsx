@@ -4,14 +4,9 @@ import { FinancingForm } from '@/components/forms/FinancingForm'
 import { ConsignmentForm } from '@/components/forms/ConsignmentForm'
 import { ContactForm } from '@/components/forms/ContactForm'
 import Image from 'next/image'
-import {
-    ShieldCheckIcon,
-    ClockIcon,
-    CurrencyDollarIcon,
-    TruckIcon,
-} from '@heroicons/react/24/outline'
 import siteConfig from '@/config'
 import { Metadata } from 'next'
+import { PageHeader } from '@/components/shared/PageHeader'
 import { SchemaScript } from '@/components/shared/SchemaScript'
 import { generateFAQSchema } from '@/lib/seo'
 
@@ -44,24 +39,58 @@ const serviciosFaqs = [
     },
 ]
 
+interface Feature {
+    title: string
+    text: string
+}
+
+function ServiceIntro({ title, text }: Feature) {
+    return (
+        <div>
+            <h2 className="display text-2xl text-gray-900 lg:text-3xl">{title}</h2>
+            <p className="mt-3 max-w-2xl text-gray-600">{text}</p>
+        </div>
+    )
+}
+
+function ServiceFeatures({ items }: { items: Feature[] }) {
+    return (
+        <dl className="grid gap-x-8 sm:grid-cols-2">
+            {items.map((item) => (
+                <div key={item.title} className="border-t border-gray-200 py-4">
+                    <dt className="font-semibold text-gray-900">{item.title}</dt>
+                    <dd className="mt-1 text-sm text-gray-600">{item.text}</dd>
+                </div>
+            ))}
+        </dl>
+    )
+}
+
+function ServiceSteps({ title, steps }: { title: string; steps: string[] }) {
+    return (
+        <div>
+            <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+            <ol className="mt-4 divide-y divide-gray-200 border-y border-gray-200">
+                {steps.map((step, index) => (
+                    <li key={step} className="flex items-baseline gap-4 py-3">
+                        <span className="display w-6 shrink-0 text-lg tabular-nums text-gray-400">{index + 1}</span>
+                        <span className="text-gray-800">{step}</span>
+                    </li>
+                ))}
+            </ol>
+        </div>
+    )
+}
+
 export default function ServiciosPage() {
     return (
-        <div className="min-h-screen bg-gray-50 py-12">
+        <div className="min-h-screen bg-gray-50">
             {/* JSON-LD: preguntas frecuentes (rich result) */}
             <SchemaScript schema={generateFAQSchema(serviciosFaqs)} />
 
-            <div className="container mx-auto px-4">
-                {/* Header */}
-                <div className="mb-12 text-center">
-                    <h1 className="mb-4 text-4xl font-bold text-gray-900 lg:text-5xl">
-                        Servicios
-                    </h1>
-                    <p className="mx-auto max-w-2xl text-lg text-gray-600">
-                        Conoce cómo podemos ayudarte
-                    </p>
-                </div>
+            <PageHeader title="Servicios" description="Conoce cómo podemos ayudarte" />
 
-                {/* Tabs */}
+            <div className="container mx-auto px-4 py-12">
                 <Tabs defaultValue="financiamiento" className="mx-auto max-w-6xl">
                     <TabsList className="grid w-full grid-cols-1 md:grid-cols-3">
                         <TabsTrigger value="financiamiento">Financiamiento</TabsTrigger>
@@ -71,101 +100,29 @@ export default function ServiciosPage() {
 
                     {/* Financiamiento Tab */}
                     <TabsContent value="financiamiento" className="mt-8 space-y-8">
-                        {/* Benefits Section */}
-                        <div className="rounded-lg bg-white p-8 shadow">
-                            <h2 className="mb-6 text-2xl font-bold text-gray-900">
-                                Financiamiento con Financieras
-                            </h2>
-                            <p className="mb-6 text-gray-600">
-                                Te ayudamos a encontrar la mejor opción de crédito para tu próximo auto.
-                            </p>
-                            <div className="grid gap-6 md:grid-cols-3">
-                                <div className="flex gap-4">
-                                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-primary-100">
-                                        <ClockIcon className="h-6 w-6 text-primary-600" />
-                                    </div>
-                                    <div>
-                                        <h3 className="mb-1 font-semibold text-gray-900">Evaluación Rápida</h3>
-                                        <p className="text-sm text-gray-600">
-                                            Respuesta en 24 a 48 horas aproximadamente
-                                        </p>
-                                    </div>
-                                </div>
-                                <div className="flex gap-4">
-                                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-primary-100">
-                                        <ShieldCheckIcon className="h-6 w-6 text-primary-600" />
-                                    </div>
-                                    <div>
-                                        <h3 className="mb-1 font-semibold text-gray-900">Plazos de 12 a 60 Meses</h3>
-                                        <p className="text-sm text-gray-600">
-                                            Elige el plazo que mejor se adapte a ti
-                                        </p>
-                                    </div>
-                                </div>
-                                <div className="flex gap-4">
-                                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-primary-100">
-                                        <CurrencyDollarIcon className="h-6 w-6 text-primary-600" />
-                                    </div>
-                                    <div>
-                                        <h3 className="mb-1 font-semibold text-gray-900">Pie desde 20%</h3>
-                                        <p className="text-sm text-gray-600">
-                                            Flexibilidad en el monto inicial
-                                        </p>
-                                    </div>
-                                </div>
-                                <div className="flex gap-4">
-                                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-primary-100">
-                                        <TruckIcon className="h-6 w-6 text-primary-600" />
-                                    </div>
-                                    <div>
-                                        <h3 className="mb-1 font-semibold text-gray-900">Casos Especiales</h3>
-                                        <p className="text-sm text-gray-600">
-                                            Evaluamos cada situación de forma particular
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="rounded-lg bg-primary-50 p-6">
-                            <h3 className="mb-4 text-lg font-semibold text-gray-900">
-                                Pasos
-                            </h3>
-                            <ol className="space-y-3">
-                                <li className="flex gap-3">
-                                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-semibold text-white">
-                                        1
-                                    </span>
-                                    <span className="text-gray-700">
-                                        Completa el formulario con tus datos
-                                    </span>
-                                </li>
-                                <li className="flex gap-3">
-                                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-semibold text-white">
-                                        2
-                                    </span>
-                                    <span className="text-gray-700">
-                                        Evaluamos tu perfil con nuestras financieras
-                                    </span>
-                                </li>
-                                <li className="flex gap-3">
-                                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-semibold text-white">
-                                        3
-                                    </span>
-                                    <span className="text-gray-700">
-                                        Te contactamos con las opciones disponibles
-                                    </span>
-                                </li>
-                                <li className="flex gap-3">
-                                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-semibold text-white">
-                                        4
-                                    </span>
-                                    <span className="text-gray-700">
-                                        Elige la mejor y retira tu vehículo
-                                    </span>
-                                </li>
-                            </ol>
-                            <p className="mt-4 text-sm text-gray-600">
+                        <div className="space-y-8 rounded-xl border border-gray-200 bg-white p-6 lg:p-10">
+                            <ServiceIntro
+                                title="Financiamiento con Financieras"
+                                text="Te ayudamos a encontrar la mejor opción de crédito para tu próximo auto."
+                            />
+                            <ServiceFeatures
+                                items={[
+                                    { title: 'Evaluación Rápida', text: 'Respuesta en 24 a 48 horas aproximadamente' },
+                                    { title: 'Plazos de 12 a 60 Meses', text: 'Elige el plazo que mejor se adapte a ti' },
+                                    { title: 'Pie desde 20%', text: 'Flexibilidad en el monto inicial' },
+                                    { title: 'Casos Especiales', text: 'Evaluamos cada situación de forma particular' },
+                                ]}
+                            />
+                            <ServiceSteps
+                                title="Pasos"
+                                steps={[
+                                    'Completa el formulario con tus datos',
+                                    'Evaluamos tu perfil con nuestras financieras',
+                                    'Te contactamos con las opciones disponibles',
+                                    'Elige la mejor y retira tu vehículo',
+                                ]}
+                            />
+                            <p className="text-sm text-gray-600">
                                 El financiamiento está sujeto a evaluación crediticia. Los plazos, tasas y condiciones dependen del perfil del cliente y de la financiera seleccionada.
                             </p>
                         </div>
@@ -181,91 +138,27 @@ export default function ServiciosPage() {
 
                     {/* Consignación Tab */}
                     <TabsContent value="consignacion" id="consignacion" className="mt-8 space-y-8">
-                        <div className="rounded-lg bg-white p-8 shadow">
-                            <h2 className="mb-6 text-2xl font-bold text-gray-900">
-                                Consignación de Vehículos
-                            </h2>
-                            <p className="mb-8 text-gray-600">
-                                Vendemos tu auto por ti, sin que tengas que preocuparte por nada.
-                            </p>
-                            <div className="mb-8 grid gap-6 md:grid-cols-2">
-                                <div className="flex gap-4">
-                                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-primary-100">
-                                        <TruckIcon className="h-6 w-6 text-primary-600" />
-                                    </div>
-                                    <div>
-                                        <h3 className="mb-1 font-semibold text-gray-900">Sin Prendas</h3>
-                                        <p className="text-sm text-gray-600">
-                                            Solo recibimos vehículos sin gravámenes
-                                        </p>
-                                    </div>
-                                </div>
-                                <div className="flex gap-4">
-                                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-primary-100">
-                                        <ShieldCheckIcon className="h-6 w-6 text-primary-600" />
-                                    </div>
-                                    <div>
-                                        <h3 className="mb-1 font-semibold text-gray-900">Retiro Cuando Desees</h3>
-                                        <p className="text-sm text-gray-600">
-                                            Tu auto es tuyo hasta que se venda
-                                        </p>
-                                    </div>
-                                </div>
-                                <div className="flex gap-4">
-                                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-primary-100">
-                                        <ClockIcon className="h-6 w-6 text-primary-600" />
-                                    </div>
-                                    <div>
-                                        <h3 className="mb-1 font-semibold text-gray-900">Evaluación Personalizada</h3>
-                                        <p className="text-sm text-gray-600">
-                                            Cada caso se analiza individualmente
-                                        </p>
-                                    </div>
-                                </div>
-                                <div className="flex gap-4">
-                                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-primary-100">
-                                        <CurrencyDollarIcon className="h-6 w-6 text-primary-600" />
-                                    </div>
-                                    <div>
-                                        <h3 className="mb-1 font-semibold text-gray-900">Gestión Completa</h3>
-                                        <p className="text-sm text-gray-600">
-                                            Nos encargamos de todo el proceso de venta
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="rounded-lg bg-primary-50 p-6">
-                                <h3 className="mb-4 text-lg font-semibold text-gray-900">
-                                    Requisitos
-                                </h3>
-                                <ol className="space-y-3">
-                                    <li className="flex gap-3">
-                                        <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-semibold text-white">
-                                            1
-                                        </span>
-                                        <span className="text-gray-700">
-                                            Vehículo sin prendas ni gravámenes
-                                        </span>
-                                    </li>
-                                    <li className="flex gap-3">
-                                        <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-semibold text-white">
-                                            2
-                                        </span>
-                                        <span className="text-gray-700">
-                                            Documentación al día
-                                        </span>
-                                    </li>
-                                    <li className="flex gap-3">
-                                        <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-semibold text-white">
-                                            3
-                                        </span>
-                                        <span className="text-gray-700">
-                                            Evaluación previa del vehículo
-                                        </span>
-                                    </li>
-                                </ol>
-                            </div>
+                        <div className="space-y-8 rounded-xl border border-gray-200 bg-white p-6 lg:p-10">
+                            <ServiceIntro
+                                title="Consignación de Vehículos"
+                                text="Vendemos tu auto por ti, sin que tengas que preocuparte por nada."
+                            />
+                            <ServiceFeatures
+                                items={[
+                                    { title: 'Sin Prendas', text: 'Solo recibimos vehículos sin gravámenes' },
+                                    { title: 'Retiro Cuando Desees', text: 'Tu auto es tuyo hasta que se venda' },
+                                    { title: 'Evaluación Personalizada', text: 'Cada caso se analiza individualmente' },
+                                    { title: 'Gestión Completa', text: 'Nos encargamos de todo el proceso de venta' },
+                                ]}
+                            />
+                            <ServiceSteps
+                                title="Requisitos"
+                                steps={[
+                                    'Vehículo sin prendas ni gravámenes',
+                                    'Documentación al día',
+                                    'Evaluación previa del vehículo',
+                                ]}
+                            />
                         </div>
 
                         <div className="relative aspect-[16/5] w-full overflow-hidden rounded-xl bg-gray-900">
@@ -285,58 +178,30 @@ export default function ServiciosPage() {
                         <div className="grid gap-8 md:grid-cols-2">
                             <ContactForm />
 
-                            <div className="space-y-6">
-                                <div className="rounded-lg bg-white p-6 shadow">
-                                    <h3 className="mb-4 text-xl font-semibold text-gray-900">
-                                        Recibimos tu Auto en Parte de Pago
-                                    </h3>
-                                    <p className="mb-6 text-gray-600">
-                                        ¿Tienes un auto que quieres dar en parte de pago? Lo evaluamos y te entregamos un valor justo.
-                                    </p>
-                                    <div className="rounded-lg bg-primary-50 p-6">
-                                        <h4 className="mb-4 text-lg font-semibold text-gray-900">Proceso</h4>
-                                        <ol className="space-y-3">
-                                            <li className="flex gap-3">
-                                                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-semibold text-white">
-                                                    1
-                                                </span>
-                                                <span className="text-gray-700">
-                                                    Traes tu vehículo para evaluación
-                                                </span>
-                                            </li>
-                                            <li className="flex gap-3">
-                                                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-semibold text-white">
-                                                    2
-                                                </span>
-                                                <span className="text-gray-700">
-                                                    Descontamos cualquier deuda pendiente
-                                                </span>
-                                            </li>
-                                            <li className="flex gap-3">
-                                                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-semibold text-white">
-                                                    3
-                                                </span>
-                                                <span className="text-gray-700">
-                                                    El saldo restante se aplica a tu nuevo auto
-                                                </span>
-                                            </li>
-                                        </ol>
-                                    </div>
-                                    <p className="mt-4 text-sm text-gray-600">
-                                        Si tu auto tiene deuda, la descontamos del valor y realizamos todos los trámites de transferencia.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-lg bg-primary-50 p-6">
-                                    <a
-                                        href={`https://wa.me/${siteConfig.contact.whatsapp}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#20BA5A]"
-                                    >
-                                        Consultar Evaluación
-                                    </a>
-                                </div>
+                            <div className="space-y-6 rounded-xl border border-gray-200 bg-white p-6 lg:p-8">
+                                <ServiceIntro
+                                    title="Recibimos tu Auto en Parte de Pago"
+                                    text="¿Tienes un auto que quieres dar en parte de pago? Lo evaluamos y te entregamos un valor justo."
+                                />
+                                <ServiceSteps
+                                    title="Proceso"
+                                    steps={[
+                                        'Traes tu vehículo para evaluación',
+                                        'Descontamos cualquier deuda pendiente',
+                                        'El saldo restante se aplica a tu nuevo auto',
+                                    ]}
+                                />
+                                <p className="text-sm text-gray-600">
+                                    Si tu auto tiene deuda, la descontamos del valor y realizamos todos los trámites de transferencia.
+                                </p>
+                                <a
+                                    href={`https://wa.me/${siteConfig.contact.whatsapp}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#25D366] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#20BA5A]"
+                                >
+                                    Consultar Evaluación
+                                </a>
                             </div>
                         </div>
                     </TabsContent>

@@ -1,4 +1,4 @@
-interface Stat {
+export interface Stat {
   value: string
   label: string
 }
@@ -10,17 +10,17 @@ const stats: Stat[] = [
   { value: 'Financieras', label: 'Financiamiento' },
 ]
 
-export function StatsBar() {
+export function StatsBar({ items = stats }: { items?: Stat[] }) {
   return (
-    <div className="mx-auto max-w-5xl rounded-xl bg-white/10 px-4 py-4 backdrop-blur-sm sm:px-8 sm:py-5">
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-white/20">
-        {stats.map((stat) => (
-          <div key={stat.label} className="text-center">
-            <p className="text-xl font-bold text-white sm:text-2xl">{stat.value}</p>
-            <p className="text-xs text-gray-300 sm:text-sm">{stat.label}</p>
+    <div className="bg-gray-900">
+      <dl className={`container mx-auto grid grid-cols-2 gap-y-6 px-4 py-6 ${items.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-4'}`}>
+        {items.map((stat) => (
+          <div key={stat.label} className="flex min-w-0 flex-col-reverse border-l-4 border-primary-500 pl-3 sm:pl-4">
+            <dt className="text-sm text-gray-400">{stat.label}</dt>
+            <dd className="display text-lg text-white min-[360px]:text-xl sm:text-2xl">{stat.value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </div>
   )
 }

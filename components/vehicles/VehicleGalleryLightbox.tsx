@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import {
     XMarkIcon,
@@ -17,13 +17,18 @@ interface VehicleGalleryLightboxProps {
     isOpen: boolean
     initialIndex: number
     onClose: () => void
+    /** Informa la foto visible para que la ficha quede en la misma al cerrar. */
+    onIndexChange?: (index: number) => void
+    onCloseAutoFocus?: (event: Event) => void
 }
 
 export function VehicleGalleryLightbox({
     images,
     isOpen,
     initialIndex,
-    onClose
+    onClose,
+    onIndexChange,
+    onCloseAutoFocus
 }: VehicleGalleryLightboxProps) {
     const [currentIndex, setCurrentIndex] = useState(initialIndex)
     const [isZoomed, setIsZoomed] = useState(false)
@@ -33,24 +38,32 @@ export function VehicleGalleryLightbox({
         setCurrentIndex(initialIndex)
     }
 
-    const showNext = () => {
-        setCurrentIndex((prev) => (prev + 1) % images.length)
+    const goTo = (index: number) => {
+        setCurrentIndex(index)
         setIsZoomed(false)
+        onIndexChange?.(index)
     }
 
-    const showPrev = () => {
-        setCurrentIndex((prev) => (prev - 1 + images.length) % images.length)
-        setIsZoomed(false)
-    }
+    const showNext = () => goTo((currentIndex + 1) % images.length)
+
+    const showPrev = () => goTo((currentIndex - 1 + images.length) % images.length)
 
     return (
         <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-            <DialogContent className="max-w-[95vw] h-[90vh] p-0 border-none bg-black/95">
+            <DialogContent
+                // El visor trae su propio botón de cierre: se oculta el genérico del diálogo.
+                className="max-w-[95vw] h-[90vh] p-0 border-none bg-black/95 [&>button]:hidden"
+                onCloseAutoFocus={onCloseAutoFocus}
+            >
+                <DialogTitle className="sr-only">Galería de fotos</DialogTitle>
+                <DialogDescription className="sr-only">Recorre las fotos del vehículo.</DialogDescription>
                 <div className="relative w-full h-full flex items-center justify-center">
 
                     {/* Close Button */}
                     <button
+                        type="button"
                         onClick={onClose}
+                        aria-label="Cerrar galería"
                         className="absolute top-4 right-4 z-50 text-white/70 hover:text-white"
                     >
                         <XMarkIcon className="w-8 h-8" />

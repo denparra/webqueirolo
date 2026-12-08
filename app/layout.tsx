@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Archivo, Inter } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
@@ -15,6 +15,15 @@ const inter = Inter({
   display: 'swap',
   variable: '--font-inter',
   preload: true,
+})
+
+// Display face for headings: the expanded italic cut echoes the Queirolo logo.
+const archivo = Archivo({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-display',
+  style: ['italic'],
+  axes: ['wdth'],
 })
 
 export const metadata: Metadata = {
@@ -43,12 +52,15 @@ export default function RootLayout({
   const localBusinessSchema = generateLocalBusinessSchema()
 
   return (
-    <html lang="es" className={inter.variable}>
+    <html lang="es" className={`${inter.variable} ${archivo.variable}`}>
       <head>
         <SchemaScript schema={localBusinessSchema} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
+        <noscript>
+          <style>{'[data-motion-reveal]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
       </head>
       <body className={inter.className}>
         <GoogleAnalytics />
@@ -59,7 +71,7 @@ export default function RootLayout({
           Saltar al contenido principal
         </a>
         <Navbar />
-        <main id="main-content" className="flex-grow pt-16" role="main">
+        <main id="main-content" className="flex-grow" role="main">
           {children}
         </main>
         <Footer />

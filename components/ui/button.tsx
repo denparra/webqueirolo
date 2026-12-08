@@ -8,12 +8,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-gradient-primary text-white hover:shadow-lg hover:-translate-y-0.5",
-        default: "bg-gradient-primary text-white hover:shadow-lg hover:-translate-y-0.5",
+        primary: "bg-primary-action text-white hover:bg-primary-800",
+        default: "bg-primary-action text-white hover:bg-primary-800",
         secondary: "border-2 border-primary-500 text-primary-600 hover:bg-primary-50",
+        quiet: "border-2 border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary-600 underline-offset-4 hover:underline hover:text-primary-700",
-        whatsapp: "bg-[#25D366] text-white hover:scale-110 hover:shadow-xl",
+        whatsapp: "bg-[#25D366] text-white hover:bg-[#1EBE5A]",
         outline: "border-2 border-slate-200 bg-transparent hover:bg-slate-100 text-slate-900",
       },
       size: {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getVehicles, getVehicleBySlug } from '@/lib/vehicles'
 import { formatCurrency, formatKilometers, getWhatsAppUrl } from '@/lib/utils'
+import { getVehicleInquiryMessage } from '@/lib/vehicleWhatsApp'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -107,10 +108,10 @@ export default async function VehicleDetailPage({ params }: { params: { slug: st
     const vehicleTitle = `${vehicle.brand} ${vehicle.model}${vehicle.version ? ` ${vehicle.version}` : ''} ${vehicle.year}`
     const vehicleUrl = `${siteConfig.url}/vehiculos/${vehicle.slug}`
 
-    const whatsappMessage = `Hola, me interesa el ${vehicleTitle}`
+    const whatsappMessage = getVehicleInquiryMessage(vehicle)
     const whatsappUrl = getWhatsAppUrl(siteConfig.contact.whatsapp, whatsappMessage)
 
-    const visitMessage = `Hola, quiero agendar una visita para ver el ${vehicleTitle}`
+    const visitMessage = `Hola, quiero agendar una visita para ver el ${vehicleTitle}: ${vehicleUrl}`
     const visitUrl = getWhatsAppUrl(siteConfig.contact.whatsapp, visitMessage)
 
     const breadcrumbSchema = generateBreadcrumbSchema([
@@ -119,7 +120,7 @@ export default async function VehicleDetailPage({ params }: { params: { slug: st
     ])
 
     return (
-        <div className="min-h-screen bg-gray-50 py-8">
+        <div className="min-h-screen bg-studio py-8">
             {/* JSON-LD: datos estructurados del vehículo + breadcrumb */}
             <SchemaScript schema={generateVehicleSchema(vehicle)} />
             <SchemaScript schema={breadcrumbSchema} />
@@ -136,87 +137,123 @@ export default async function VehicleDetailPage({ params }: { params: { slug: st
                     </span>
                 </nav>
 
-                <div className="grid gap-8 lg:grid-cols-3">
-                    {/* Main Content */}
-                    <div className="lg:col-span-2">
-                        {/* Gallery */}
-                        <VehicleDetailGallery vehicle={vehicle} />
-
-                        {/* Title and Price */}
-                        <div className="mb-6 rounded-lg bg-white p-6 shadow">
-                            <div className="mb-4 flex items-start justify-between">
-                                <div>
-                                    <p className="mb-1 text-sm font-medium uppercase text-gray-600">
-                                        {vehicle.brand}
-                                    </p>
-                                    <h1 className="text-3xl font-bold text-gray-900">{vehicle.model}</h1>
-                                    <div className="mt-2">
-                                        <VehicleStatusBadge status={vehicle.status} showAvailable />
-                                    </div>
-                                    {vehicle.version && (
-                                        <p className="mt-1 text-lg font-medium text-gray-700">{vehicle.version}</p>
-                                    )}
-                                    <p className="mt-2 text-lg text-gray-600">{vehicle.year}</p>
-                                </div>
-                                <div className="text-right">
-                                    <p className="text-3xl font-bold text-primary-600">
-                                        {formatCurrency(vehicle.price)}
-                                    </p>
-                                    <p className="text-sm text-gray-600">
-                                        o desde aprox. {formatCurrency(vehicle.monthlyPayment)}/mes
-                                    </p>
-                                    <p className="text-xs text-gray-500">
-                                        {siteConfig.loanSimulation.disclaimerShort}
-                                    </p>
-                                </div>
-                            </div>
-
-                            {/* Quick Specs — solo muestra los campos con datos reales */}
-                            <div className="flex flex-wrap gap-6 border-t border-gray-200 pt-4">
-                                <div className="flex items-center gap-2">
-                                    <CalendarIcon className="h-5 w-5 text-gray-400" />
-                                    <div>
-                                        <p className="text-xs text-gray-600">Año</p>
-                                        <p className="font-semibold text-gray-900">{vehicle.year}</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <TruckIcon className="h-5 w-5 text-gray-400" />
-                                    <div>
-                                        <p className="text-xs text-gray-600">Kilometraje</p>
-                                        <p className="font-semibold text-gray-900">{formatKilometers(vehicle.km)}</p>
-                                    </div>
-                                </div>
-                                {vehicle.transmission && (
-                                    <div className="flex items-center gap-2">
-                                        <CogIcon className="h-5 w-5 text-gray-400" />
-                                        <div>
-                                            <p className="text-xs text-gray-600">Transmisión</p>
-                                            <p className="font-semibold text-gray-900">{vehicle.transmission}</p>
-                                        </div>
-                                    </div>
-                                )}
-                                {vehicle.fuelType && (
-                                    <div className="flex items-center gap-2">
-                                        <FireIcon className="h-5 w-5 text-gray-400" />
-                                        <div>
-                                            <p className="text-xs text-gray-600">Combustible</p>
-                                            <p className="font-semibold text-gray-900">{vehicle.fuelType}</p>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:grid-rows-[min-content_auto_1fr] lg:gap-x-8">
+                    {/* Modelo y precio: primero en móvil, columna derecha en escritorio */}
+                    <section className="rounded-xl border border-gray-200 border-t-4 border-t-gray-900 bg-white p-6 lg:col-start-3 lg:row-start-1">
+                        <div className="flex items-start justify-between gap-3">
+                            <p className="text-sm font-semibold uppercase text-gray-600">{vehicle.brand}</p>
+                            <VehicleStatusBadge status={vehicle.status} showAvailable />
                         </div>
+                        <h1 className="display mt-1 text-3xl text-gray-900 lg:text-4xl">{vehicle.model}</h1>
+                        <p className="mt-2 text-gray-600">
+                            {[vehicle.version, vehicle.year].filter(Boolean).join(' · ')}
+                        </p>
 
+                        <p className="display mt-5 text-4xl tabular-nums text-primary-700">
+                            {formatCurrency(vehicle.price)}
+                        </p>
+                        <p className="mt-1 text-sm text-gray-600">
+                            o desde aprox. {formatCurrency(vehicle.monthlyPayment)}/mes
+                        </p>
+                        <p className="text-xs text-gray-500">{siteConfig.loanSimulation.disclaimerShort}</p>
+
+                        {/* Quick Specs — solo muestra los campos con datos reales */}
+                        <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-gray-200 pt-4 tabular-nums">
+                            <div>
+                                <dt className="text-xs text-gray-600">Año</dt>
+                                <dd className="font-semibold text-gray-900">{vehicle.year}</dd>
+                            </div>
+                            <div>
+                                <dt className="text-xs text-gray-600">Kilometraje</dt>
+                                <dd className="font-semibold text-gray-900">{formatKilometers(vehicle.km)}</dd>
+                            </div>
+                            {vehicle.transmission && (
+                                <div>
+                                    <dt className="text-xs text-gray-600">Transmisión</dt>
+                                    <dd className="font-semibold text-gray-900">{vehicle.transmission}</dd>
+                                </div>
+                            )}
+                            {vehicle.fuelType && (
+                                <div>
+                                    <dt className="text-xs text-gray-600">Combustible</dt>
+                                    <dd className="font-semibold text-gray-900">{vehicle.fuelType}</dd>
+                                </div>
+                            )}
+                        </dl>
+                    </section>
+
+                    <div className="min-w-0 lg:col-span-2 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+                        <VehicleDetailGallery vehicle={vehicle} />
+                    </div>
+
+                    <div className="lg:col-start-3 lg:row-span-2 lg:row-start-2">
+                        <div className="space-y-6 lg:sticky lg:top-24">
+                            {/* Contact Card */}
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle className="display text-xl">¿Te interesa este vehículo?</CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <Button variant="whatsapp" size="lg" className="w-full" asChild>
+                                        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                                            <ChatBubbleLeftRightIcon className="mr-2 h-5 w-5" />
+                                            Consultar por WhatsApp
+                                        </a>
+                                    </Button>
+                                    <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-medium text-gray-700">
+                                        <li>
+                                            <a href={visitUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-gray-900">
+                                                Agendar visita
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/servicios#financiamiento" className="underline underline-offset-4 hover:text-gray-900">
+                                                Consultar financiamiento
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <ShareWhatsAppButton
+                                                vehicleName={vehicleTitle}
+                                                vehicleUrl={vehicleUrl}
+                                                variant="link"
+                                                label="Compartir"
+                                                className="h-auto p-0 text-sm font-medium text-gray-700 underline hover:text-gray-900 [&_svg]:mr-1 [&_svg]:h-4 [&_svg]:w-4"
+                                            />
+                                        </li>
+                                    </ul>
+                                </CardContent>
+                            </Card>
+
+                            {/* Mini Calculator */}
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle className="display text-lg">Simula tu Cuota</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <p className="mb-4 text-sm text-gray-600">
+                                        Calcula una cuota mensual aproximada
+                                        <span className="mt-1 block text-xs text-gray-500">
+                                            {siteConfig.loanSimulation.disclaimerShort}
+                                        </span>
+                                    </p>
+                                    <Button variant="quiet" className="w-full" asChild>
+                                        <a href="#calculadora">Ver Calculadora Completa</a>
+                                    </Button>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    </div>
+
+                    <div className="min-w-0 lg:col-span-2 lg:col-start-1 lg:row-start-3">
                         {portableTextToPlainText(vehicle.description).trim() && (
-                            <section className="mb-6 rounded-lg bg-white p-6 shadow">
-                                <h2 className="mb-4 text-xl font-bold text-gray-900">Descripción</h2>
+                            <section className="mb-6 rounded-xl border border-gray-200 bg-white p-6">
+                                <h2 className="display mb-4 text-xl text-gray-900">Descripción</h2>
                                 <RichTextRenderer value={vehicle.description} />
                             </section>
                         )}
 
                         {/* Tabs: Specs & Features */}
-                        <Tabs defaultValue="specs" className="rounded-lg bg-white shadow">
+                        <Tabs defaultValue="specs" className="rounded-xl border border-gray-200 bg-white">
                             <TabsList className="w-full justify-start rounded-t-lg border-b">
                                 <TabsTrigger value="specs">Especificaciones</TabsTrigger>
                                 <TabsTrigger value="features">Características</TabsTrigger>
@@ -344,59 +381,6 @@ export default async function VehicleDetailPage({ params }: { params: { slug: st
                                 </div>
                             </TabsContent>
                         </Tabs>
-                    </div>
-
-                    {/* Sidebar */}
-                    <div className="lg:col-span-1">
-                        <div className="sticky top-4 space-y-6">
-                            {/* Contact Card */}
-                            <Card>
-                                <CardHeader>
-                                <CardTitle>¿Te interesa este vehículo?</CardTitle>
-                                </CardHeader>
-                                <CardContent className="space-y-3">
-                                    <Button variant="secondary" className="w-full border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white" asChild>
-                                        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                                            <ChatBubbleLeftRightIcon className="mr-2 h-5 w-5" />
-                                            Consultar por WhatsApp
-                                        </a>
-                                    </Button>
-                                    <ShareWhatsAppButton
-                                        vehicleName={vehicleTitle}
-                                        vehicleUrl={vehicleUrl}
-                                        className="w-full"
-                                    />
-                                    <Button variant="outline" className="w-full" asChild>
-                                        <a href={visitUrl} target="_blank" rel="noopener noreferrer">
-                                            Agendar Visita
-                                        </a>
-                                    </Button>
-                                    <Button variant="outline" className="w-full" asChild>
-                                        <a href="/servicios#financiamiento">
-                                            Consultar Financiamiento
-                                        </a>
-                                    </Button>
-                                </CardContent>
-                            </Card>
-
-                            {/* Mini Calculator */}
-                            <Card>
-                                <CardHeader>
-                                    <CardTitle className="text-lg">Simula tu Cuota</CardTitle>
-                                </CardHeader>
-                                <CardContent>
-                                    <p className="mb-4 text-sm text-gray-600">
-                                        Calcula una cuota mensual aproximada
-                                        <span className="mt-1 block text-xs text-gray-500">
-                                            {siteConfig.loanSimulation.disclaimerShort}
-                                        </span>
-                                    </p>
-                                    <Button variant="secondary" className="w-full" asChild>
-                                        <a href="#calculadora">Ver Calculadora Completa</a>
-                                    </Button>
-                                </CardContent>
-                            </Card>
-                        </div>
                     </div>
                 </div>
 

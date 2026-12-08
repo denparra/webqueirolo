@@ -3,6 +3,7 @@ import { describeSanityError } from '@/lib/sanityErrors'
 import { Vehicle } from '@/lib/types'
 import { VehicleListingClient } from '@/components/vehicles/VehicleListingClient'
 import { SchemaScript } from '@/components/shared/SchemaScript'
+import { PageHeader } from '@/components/shared/PageHeader'
 import { generateVehicleListSchema } from '@/lib/seo'
 
 // ISR: el listado se revalida con la misma cadencia que el fetch de Sanity.
@@ -20,23 +21,25 @@ export default async function VehiculosPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 py-8">
+        <div className="min-h-screen bg-gray-50">
             {/* JSON-LD: lista de vehículos (datos estructurados para Google) */}
             {!loadError && vehicles.length > 0 && (
                 <SchemaScript schema={generateVehicleListSchema(vehicles)} />
             )}
 
-            <div className="container mx-auto px-4">
-                {/* Header */}
-                <div className="mb-8">
-                    <h1 className="mb-2 text-3xl font-bold text-gray-900 lg:text-4xl">
-                        Nuestros Vehículos
-                    </h1>
-                    <p className="text-lg text-gray-600">
-                        Explora nuestro stock actual, seleccionado con estándares de calidad.
+            <PageHeader
+                title="Nuestros vehículos"
+                description="Explora nuestro stock actual, seleccionado con estándares de calidad."
+            >
+                {!loadError && vehicles.length > 0 && (
+                    <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-gray-900">
+                        <span className="tabular-nums">{vehicles.length}</span>{' '}
+                        {vehicles.length === 1 ? 'auto disponible' : 'autos disponibles'}
                     </p>
-                </div>
+                )}
+            </PageHeader>
 
+            <div className="container mx-auto px-4 py-8">
                 <VehicleListingClient initialVehicles={vehicles} loadError={loadError} />
             </div>
         </div>
