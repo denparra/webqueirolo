@@ -128,18 +128,34 @@ Se cumple con S2–S5 hechos. Hay que repetir las capturas de la línea base (S0
 | D4 | Implementar S7 tras la migración de Next. | Decidir después de medir S6. |
 | D5 | Rediseñar el hero con una fotografía propia y un carril de destacados en móvil. | Solo con material propio autorizado y si S6 muestra que hace falta. |
 
+### S9 · Rediseño visible «pista de exhibición» (agregado el 2026-12-08, L4)
+
+**Tesis:** una automotora familiar con pasado de competición muestra autos reales, no un fondo. La identidad sale de sus propios materiales: la inclinación del logo, el rojo Queirolo, la foto del Gran Premio de 1967 y las fotos del stock.
+
+1. **Corrección a S1:** `public/images/showroom.jpg` es un rectángulo de color liso, no una fotografía. Se deja de usar en portada, «Nosotros» y «Contacto».
+2. **Tokens:** rojo firma `#E63946`; rojo de acción `#C1121F` para botones con texto blanco; grafito `#111827`; gris de estudio `#EEF0F2`; blanco. Titulares en **Archivo** expandida e inclinada (eje `wdth`, mismo gesto que el logo); texto y cifras en Inter. Una sola forma firma: el paralelogramo inclinado.
+3. **Portada, primer plano:** titular y acción a un lado; al otro, un **auto destacado real y disponible** sobre una losa roja inclinada, con su placa de datos (modelo, año, km, precio, enlace). Un selector permite cambiar entre hasta cuatro destacados, sin reproducción automática; el cambio descubre la foto con un barrido inclinado y es instantáneo con movimiento reducido. Sin destacados, se muestra solo titular y acción.
+4. **Categorías:** mosaicos con la foto de una unidad real de cada categoría, nombre y cantidad (usa `CategoryLinks` de S2.6).
+5. **Historia:** reemplazar las cuatro tarjetas con iconos por un bloque grafito con la foto de 1967 y las cuatro promesas existentes como lista. Pie de foto solo con lo que dice la propia imagen; no afirmar quién aparece.
+6. **Resto del sitio público:** cabecera común (`PageHeader`) en catálogo, servicios, nosotros y contacto; tarjetas con el mismo lenguaje; ficha en dos columnas (galería a la izquierda; modelo, precio y contacto a la derecha) y en móvil modelo y precio antes de la foto.
+7. **Defecto:** quitar la franja en blanco bajo el menú (`pt-16` sobre un encabezado que ya es `sticky`).
+8. **No cambia:** textos y cálculo del simulador, afirmaciones comerciales existentes, `/admin`, consultas por WhatsApp, URLs, SEO/JSON-LD, ni se agregan dependencias (`next/font` ya está).
+
 ## Tasks
 
-| ID | Specs | Ruta | Estado | Commit propuesto |
+| ID | Specs | Ruta | Estado | Commit |
 |---|---|---|---|---|
-| T0 | S0, S1 | inline | pendiente | — (solo línea base en Log) |
-| T1 | S2.1–S2.2, S2.7 (helpers y tests) | inline | pendiente | `refactor(vehicles): extract pure filtering helpers with category support` |
-| T2 | S2.3–S2.5, S2.8 (catálogo) | inline | pendiente | `feat(vehicles): filter catalog by category and add clear-filters empty state` |
-| T3 | S2.6–S2.8 (portada) | inline | pendiente | `feat(home): link categories to filtered catalog from real stock` |
-| T4 | S3 | inline | pendiente | `feat(vehicles): selectable detail gallery with separate zoom action` |
-| T5 | S4 | inline | pendiente | `feat(vehicles): always-visible card actions and tabular figures` |
-| T6 | S5 | inline | pendiente | `fix(animations): keep revealed content visible without JS or with reduced motion` |
-| T7 | S6 | inline | pendiente | `docs: record static showroom pass and update visual SOT` |
+| T0 | S0, S1 | inline | hecho (L6) | — |
+| T1 | S2.1–S2.2, S2.7 (helpers y tests) | inline | hecho | `9a4f7c4` |
+| T2 | S2.3–S2.5, S2.8 (catálogo) | inline | hecho (corregido en L8) | `9a4f7c4`, `d970d0d` |
+| T3 | S2.6–S2.8 (portada) | inline | hecho | `5f8d6e8` |
+| T4 | S3 | inline | hecho | `19478d7` |
+| T5 | S4 | inline | hecho | `cf595e1` |
+| T6 | S5 | inline | hecho | `f6b5dcb` |
+| T7 | S6 | inline | hecho; foto vertical sin probar | commit de documentación de cierre |
+| T9 | S9.1–S9.2, S9.7 | inline | hecho | `26a4528` |
+| T10 | S9.3–S9.5 | inline | hecho | `5f8d6e8`, `3ed460e` |
+| T11 | S9.6 | inline | hecho | `aae530d` |
 | T8 | S7 | bloqueada | bloqueada por IMP-20260913-002 y D4 | — |
 
 Ruta `inline`: un solo agente, en orden. T1 → T2 → T3 son dependientes. T4, T5 y T6 son independientes entre sí y se pueden hacer en cualquier orden después de T0. **Riesgo:** ninguna tarea toca los puntos de alto riesgo 1–5. Las interacciones (T4, T5) se validan en navegador y no solo con tests (punto 6 parcial).
@@ -149,4 +165,11 @@ Ruta `inline`: un solo agente, en orden. T1 → T2 → T3 son dependientes. T4, 
 - **L1 · 2026-12-08 · pedido del owner (literal):** «analiza [SOT visual de Queirolo](../../docs/reference/sot-visual-queirolo.md). y mejoralo/complementalo, crea odd/SOT con fases y detalle para implementacion con otro agente, siendo detallista en todo lo que tiene que hacer.»
 - **L2 · 2026-12-08 · antecedentes:** la SOT visual nace de dos pedidos previos del owner: actualizar visualmente el sitio, con animaciones de vanguardia sobre la base actual, y traer funciones de la matriz `taller-demo-web`.
 - **L3 · 2026-12-08 · evidencia:** se leyó el código en `eec48f1` (archivos citados en S1). Se consultaron en Sanity, solo lectura, la `category`, `bodyType` y la cantidad de fotos de las 16 unidades disponibles, y la galería de la matriz. Cambios respecto de la SOT: filtrar por `category` y no por carrocería; la transición de foto queda bloqueada por la versión de React. No se modificó código ni datos.
-- **Siguiente paso:** el owner integra la SOT y este documento en `main` y asigna T0 al agente implementador.
+- **L4 · 2026-12-08 · pedido del owner (literal):** «integra todo a main, una vez hecho crea una rama e implementa todo alli. una vez realizado haz todas las pruebos y chequeos para confirmar que todo este ok, queiro que tambien haya una mejora visual que se vea diferente a lo que hay hoy.»
+- **L5 · 2026-12-08 · alcance derivado de L4:** autoriza commits en `feat/visual-showroom` e implementar T0–T7 más el rediseño visible (S9, T9–T11). «Todas las pruebas y chequeos» se interpreta como autorización de `npm run build` para verificar, como excepción a S0.2. T8 sigue bloqueada. El push queda pendiente de confirmación (repositorio público).
+- **L6 · 2026-12-08 · T0 línea base:** `lint` sin avisos, `tsc` sin errores, 10 suites / 70 tests en verde (Node 24.21 local; el proyecto pide Node 22). Capturas previas a 390 y 1440 px. Sin entrada duplicada de historial al abrir `/vehiculos`. Un destacado vendido visto en la primera carga era caché local antigua: al recargar desaparece.
+- **L7 · 2026-12-08 · implementación T1–T6 y T9–T11:** cada regla con test visto en RED y luego GREEN (6 archivos de test nuevos). Desviaciones menores: los mosaicos de categoría dicen «N disponibles» en vez de «(N)»; la miniatura activa usa barra roja inferior; la tira se desplaza con `scrollLeft` en vez de `scrollIntoView`; el H1 de portada cambió levemente su redacción. La rama partió de `main` local (S0.1 pedía `origin/main`) porque la SOT y este documento se integraron ahí sin push.
+- **L8 · 2026-12-08 · defecto hallado en aceptación y corregido:** tras «Atrás» o al pulsar «Ver Vehículos» con filtros activos, la URL cambiaba y la lista conservaba los filtros anteriores (ya ocurría en `main`). Ahora la URL es la única fuente de verdad (`parseVehicleFilters` / `serializeVehicleFilters` y `history.pushState`), en vez de `router.push` como indicaba S2.3. Verificado en desarrollo y en build de producción. Commit `d970d0d`.
+- **L9 · 2026-12-08 · cierre:** `lint` sin avisos; `tsc` sin errores; 16 suites / 101 tests en verde; `npm run build` correcto (38/38 páginas). En navegador, a 1440 y 390 px: recorrido por categoría, vacío y limpieza con foco, galería con teclado, foco visible en guardar y comparar, panel móvil, movimiento reducido, sin JavaScript, rutas con 200, sin scroll horizontal ni errores de consola. **No verificado:** gesto de deslizamiento táctil en la tira, foto vertical, otros navegadores además del de Playwright, Node 22 (local es 24) y producción desplegada.
+- **L10 · 2026-12-08 · observaciones previas, fuera de alcance:** (a) `components/ui/slider.tsx` dibuja un solo control: en precio y año solo se mueve el mínimo; (b) los rangos por defecto (5–50 millones, desde 2010, hasta 200.000 km) ocultarían unidades fuera de ellos; (c) «Nosotros» muestra «~50 Vehículos en Stock» (hay 16 disponibles) y tres testimonios idénticos; (d) `/api/health` se genera como estático en el build; (e) una unidad publicada sigue sin categoría (D1).
+- **Siguiente paso:** el owner revisa la rama y decide push. T8 sigue bloqueada.

@@ -10,6 +10,21 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261208-003
+
+| Campo | Valor |
+|---|---|
+| Fecha / Tipo | 2026-12-08 / ACTION |
+| Contexto | El owner pidió integrar los documentos en `main`, implementar el plan visual en una rama y verificarlo. |
+| Acuerdo/resultado | Rama `feat/visual-showroom`: filtro por categoría, portada «pista de exhibición», tarjetas, galería seleccionable, cabeceras y ficha en dos columnas, animaciones que no ocultan contenido. Corregida la desincronización entre URL y filtros. |
+| Impacto | Solo interfaz pública. Sin cambios de dependencias, datos de Sanity, `/admin` ni simulador. No desplegado. |
+| Pruebas | `lint`, `tsc`, 101 tests y `build` correctos; recorrido en navegador a 390 y 1440 px. Límites en el log del ODD (L9). |
+| Riesgo / vuelta atrás | Sin datos involucrados: basta no integrar la rama o revertir sus commits. |
+| Siguiente paso | Owner revisa y decide push. Observaciones abiertas en L10. |
+| Referencias | [ODD visual](../odd/tasks/visual-showroom-queirolo.md), [SOT visual](reference/sot-visual-queirolo.md) |
+
+---
+
 ### LOG-20261208-002
 
 | Campo | Valor |
