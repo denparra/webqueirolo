@@ -9,6 +9,7 @@ import {
     VEHICLE_FILTERS_YEAR_MAX_DEFAULT,
 } from '@/lib/constants/vehicleFilters'
 import { formatCurrency } from '@/lib/utils'
+import { getCategoryOptions } from '@/lib/vehicleFiltering'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { XMarkIcon, FunnelIcon } from '@heroicons/react/24/outline'
@@ -24,6 +25,8 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
     const [isOpen, setIsOpen] = useState(false)
 
     // Compute filter options dynamically from actual vehicles
+    const categoryOptions = useMemo(() => getCategoryOptions(allVehicles), [allVehicles])
+
     const brandOptions = useMemo(() => {
         if (!allVehicles || !allVehicles.length) return []
         const brands = Array.from(new Set(allVehicles.map((v) => v.brand)))
@@ -70,6 +73,13 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
             .filter((opt) => opt.count > 0)
     }, [allVehicles])
 
+    const toggleCategory = (slug: string) => {
+        const categories = filters.categories.includes(slug)
+            ? filters.categories.filter((c) => c !== slug)
+            : [...filters.categories, slug]
+        onFiltersChange({ ...filters, categories })
+    }
+
     const toggleBrand = (brandId: string) => {
         const newBrands = filters.brands.includes(brandId)
             ? filters.brands.filter((b) => b !== brandId)
@@ -93,6 +103,7 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
 
     const clearAllFilters = () => {
         onFiltersChange({
+            categories: [],
             brands: [],
             priceMin: DEFAULT_VEHICLE_FILTERS.priceMin,
             priceMax: DEFAULT_VEHICLE_FILTERS.priceMax,
@@ -105,6 +116,7 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
     }
 
     const hasActiveFilters =
+        filters.categories.length > 0 ||
         filters.brands.length > 0 ||
         filters.transmissions.length > 0 ||
         filters.fuelTypes.length > 0 ||
@@ -129,6 +141,29 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
             </div>
 
             <div className="space-y-6">
+                {/* Category Filter */}
+                {categoryOptions.length > 0 && (
+                    <fieldset>
+                        <legend className="mb-3 block font-medium text-gray-900">Categoría</legend>
+                        <div className="flex flex-wrap gap-2">
+                            {categoryOptions.map((category) => (
+                                <label
+                                    key={category.slug}
+                                    className="cursor-pointer rounded-full border border-gray-300 px-3 py-1.5 text-sm text-gray-700 transition-colors has-[:checked]:border-gray-900 has-[:checked]:bg-gray-900 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-600 has-[:focus-visible]:ring-offset-2"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={filters.categories.includes(category.slug)}
+                                        onChange={() => toggleCategory(category.slug)}
+                                        className="sr-only"
+                                    />
+                                    {category.label} ({category.count})
+                                </label>
+                            ))}
+                        </div>
+                    </fieldset>
+                )}
+
                 {/* Brand Filter */}
                 <div>
                     <label className="mb-3 block font-medium text-gray-900">Marca</label>
@@ -265,7 +300,7 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
             </div>
 
             {/* Desktop Sidebar */}
-            <aside className="hidden w-full rounded-lg bg-white p-6 shadow md:block md:w-80">
+            <aside className="hidden w-full self-start rounded-xl border border-gray-200 bg-white p-6 md:block md:w-72 md:shrink-0">
                 {filterContent}
             </aside>
 

@@ -44,6 +44,7 @@ export interface VehicleSpecs {
 
 // Filter Types
 export interface VehicleFilters {
+  categories: string[]
   brands: string[]
   priceMin: number
   priceMax: number

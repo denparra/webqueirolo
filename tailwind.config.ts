@@ -36,6 +36,7 @@ const config: Config = {
           300: '#FCA5A5',
           400: '#F87171',
           500: '#E63946', // Main brand color
+          action: '#C1121F', // Buttons with white text
           600: '#D62828',
           700: '#B91C1C',
           800: '#991B1B',

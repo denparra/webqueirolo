@@ -11,6 +11,7 @@ export const VEHICLE_FILTERS_KM_MAX_DEFAULT = 200_000
 export const VEHICLE_FILTERS_KM_STEP = 10_000
 
 export const DEFAULT_VEHICLE_FILTERS: VehicleFilters = {
+  categories: [],
   brands: [],
   priceMin: VEHICLE_FILTERS_PRICE_MIN_DEFAULT,
   priceMax: VEHICLE_FILTERS_PRICE_MAX_DEFAULT,

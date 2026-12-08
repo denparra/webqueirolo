@@ -1,9 +1,10 @@
 'use client'
 
-import { useState, useEffect, Suspense } from 'react'
+import { useState, useEffect, useRef, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { VehicleFilters as Filters, Vehicle } from '@/lib/types'
 import { DEFAULT_VEHICLE_FILTERS } from '@/lib/constants/vehicleFilters'
+import { filterVehicles, normalizeFilterValue } from '@/lib/vehicleFiltering'
 import { VehicleCard } from '@/components/vehicles/VehicleCard'
 import { VehicleFilters } from '@/components/vehicles/VehicleFilters'
 
@@ -20,6 +21,7 @@ function VehicleListingContent({ initialVehicles, loadError }: VehicleListingCli
 
     // Initialize filters from URL params
     const [filters, setFilters] = useState<Filters>(() => ({
+        categories: searchParams.getAll('category').map(normalizeFilterValue),
         brands: searchParams.getAll('brand'),
         priceMin: Number(searchParams.get('priceMin')) || DEFAULT_VEHICLE_FILTERS.priceMin,
         priceMax: Number(searchParams.get('priceMax')) || DEFAULT_VEHICLE_FILTERS.priceMax,
@@ -33,51 +35,19 @@ function VehicleListingContent({ initialVehicles, loadError }: VehicleListingCli
     // Datos provistos por el servidor (sin fetch en cliente)
     const allVehicles = initialVehicles
 
-    // Filter vehicles based on current filters
-    const filteredVehicles = allVehicles.filter((vehicle) => {
-        // Brand filter
-        if (filters.brands.length > 0 && !filters.brands.includes(vehicle.brand.toLowerCase())) {
-            return false
-        }
+    const filteredVehicles = filterVehicles(allVehicles, filters)
+    const countRef = useRef<HTMLParagraphElement>(null)
 
-        // Price filter
-        if (vehicle.price < filters.priceMin || vehicle.price > filters.priceMax) {
-            return false
-        }
-
-        // Year filter
-        if (vehicle.year < filters.yearMin || vehicle.year > filters.yearMax) {
-            return false
-        }
-
-        // Kilometers filter
-        if (vehicle.km > filters.kmMax) {
-            return false
-        }
-
-        // Transmission filter
-        if (
-            filters.transmissions.length > 0 &&
-            !filters.transmissions.includes(vehicle.transmission.toLowerCase().replace('á', 'a'))
-        ) {
-            return false
-        }
-
-        // Fuel type filter
-        if (
-            filters.fuelTypes.length > 0 &&
-            !filters.fuelTypes.includes(vehicle.fuelType.toLowerCase().replace('é', 'e'))
-        ) {
-            return false
-        }
-
-        return true
-    })
+    const clearFilters = () => {
+        setFilters(DEFAULT_VEHICLE_FILTERS)
+        countRef.current?.focus()
+    }
 
     // Update URL when filters change
     useEffect(() => {
         const params = new URLSearchParams()
 
+        filters.categories.forEach((category) => params.append('category', category))
         filters.brands.forEach((brand) => params.append('brand', brand))
         if (filters.priceMin !== DEFAULT_VEHICLE_FILTERS.priceMin)
             params.set('priceMin', String(filters.priceMin))
@@ -93,6 +63,8 @@ function VehicleListingContent({ initialVehicles, loadError }: VehicleListingCli
         filters.fuelTypes.forEach((fuel) => params.append('fuel', fuel))
 
         const queryString = params.toString()
+        // Sin cambios respecto de la URL actual (primer montaje): no duplicar el historial.
+        if (queryString === new URLSearchParams(window.location.search).toString()) return
         router.push(`/vehiculos${queryString ? `?${queryString}` : ''}`, { scroll: false })
     }, [filters, router])
 
@@ -130,7 +102,7 @@ function VehicleListingContent({ initialVehicles, loadError }: VehicleListingCli
             <div className="flex-1">
                 {/* Results Count */}
                 <div className="mb-4 flex items-center justify-between">
-                    <p className="text-sm text-gray-600">
+                    <p ref={countRef} tabIndex={-1} aria-live="polite" className="text-sm tabular-nums text-gray-600">
                         Mostrando {filteredVehicles.length} de {allVehicles.length} vehículos
                     </p>
                 </div>
@@ -143,13 +115,20 @@ function VehicleListingContent({ initialVehicles, loadError }: VehicleListingCli
                         ))}
                     </div>
                 ) : (
-                    <div className="rounded-lg bg-white p-12 text-center shadow">
+                    <div className="rounded-xl border border-gray-200 bg-white p-12 text-center">
                         <p className="text-lg font-medium text-gray-900">
                             No encontramos vehículos con esos filtros.
                         </p>
                         <p className="mt-2 text-sm text-gray-600">
                             Prueba con otros criterios o explora todo nuestro stock.
                         </p>
+                        <button
+                            type="button"
+                            onClick={clearFilters}
+                            className="btn-action mt-6"
+                        >
+                            Limpiar filtros
+                        </button>
                     </div>
                 )}
             </div>
