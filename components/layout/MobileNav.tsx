@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { XMarkIcon } from '@heroicons/react/24/outline'
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon'
 import { Button } from '@/components/ui/button'
 import siteConfig from '@/config'
 
@@ -93,6 +94,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
           <div className="border-t px-6 py-4">
             <Button variant="whatsapp" className="w-full" asChild>
               <a href={`https://wa.me/${siteConfig.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="mr-2 h-5 w-5" />
                 Consultar por WhatsApp
               </a>
             </Button>

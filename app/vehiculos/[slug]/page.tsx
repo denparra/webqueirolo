@@ -18,7 +18,7 @@ import {
     CheckCircleIcon,
     TagIcon,
 } from '@heroicons/react/24/outline'
-import { ChatBubbleLeftRightIcon } from '@heroicons/react/24/solid'
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon'
 import siteConfig from '@/config'
 import { SchemaScript } from '@/components/shared/SchemaScript'
 import { generateVehicleSchema, generateBreadcrumbSchema } from '@/lib/seo'
@@ -196,7 +196,7 @@ export default async function VehicleDetailPage({ params }: { params: { slug: st
                                 <CardContent className="space-y-4">
                                     <Button variant="whatsapp" size="lg" className="w-full" asChild>
                                         <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                                            <ChatBubbleLeftRightIcon className="mr-2 h-5 w-5" />
+                                            <WhatsAppIcon className="mr-2 h-5 w-5" />
                                             Consultar por WhatsApp
                                         </a>
                                     </Button>
