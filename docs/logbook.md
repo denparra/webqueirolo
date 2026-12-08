@@ -10,6 +10,32 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261208-002
+
+| Campo | Valor |
+|---|---|
+| Fecha / Tipo | 2026-12-08 / PLAN |
+| Contexto | Convertir la SOT visual en un plan ejecutable por otro agente. |
+| Acuerdo/resultado | Documento ODD con fases S0–S8 y tareas T0–T8. Correcciones a la SOT: filtrar por `category` (no `bodyType`); la transición de foto queda bloqueada hasta migrar Next (IMP-20260913-002). |
+| Impacto | Solo documentación. Consulta de solo lectura a Sanity (16 unidades disponibles); no se modificaron código ni datos. |
+| Siguiente paso | Owner integra la SOT y el ODD en `main`; asignar T0. |
+| Referencias | [ODD visual](../odd/tasks/visual-showroom-queirolo.md), [SOT visual](reference/sot-visual-queirolo.md) |
+
+---
+
+### LOG-20261208-001
+
+| Campo | Valor |
+|---|---|
+| Fecha / Tipo | 2026-12-08 / PLAN |
+| Contexto | Revisión visual del sitio público a partir del código local. |
+| Acuerdo/resultado | Recomendación documentada: continuidad fotográfica entre portada, catálogo y ficha; controles visibles y movimiento opcional. Pendiente de aprobación. |
+| Impacto | Solo documentación. No cambia la interfaz ni se evaluó producción. |
+| Siguiente paso | Validar la dirección estática antes de autorizar un prototipo. |
+| Referencias | [SOT visual de Queirolo](reference/sot-visual-queirolo.md) |
+
+**Ampliación del análisis:** se contrastó el recorrido con Porsche Finder Chile, Polestar y CarMax, y se revisó la matriz local del taller (`84434fe`). Se priorizan los accesos de portada que hoy comparten destino y la selección de fotos en ficha. No se modificaron las aplicaciones.
+
 ---
 
 ### LOG-20261110-001
