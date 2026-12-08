@@ -10,6 +10,21 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261208-012
+
+| Campo           | Valor |
+|-----------------|-------|
+| **ID**          | LOG-20261208-012 |
+| **Fecha**       | 2026-12-08 |
+| **Tipo**        | ACTION |
+| **Contexto**    | El owner encontró simple la etiqueta roja «Queirolo Autos» sobre el título de la portada. Se mostraron 4 variantes en maqueta; eligió la A (credencial con línea roja). Rama `feat/hero-credential-line`. |
+| **Acuerdo/resultado** | `HeroSection`: sobre el título va «Más de 60 años · Lo Barnechea» en versalitas grises, precedido de una línea roja corta (misma forma que la barra de progreso de la tarjeta). «Queirolo Autos» se mantiene dentro del `h1` como texto solo para lectores de pantalla y buscadores. En una sola línea de 320 a 1440 px. La tarjeta de la derecha no se tocó. |
+| **Impacto**     | Solo la columna izquierda de la portada. |
+| **Siguiente paso** | Push de `main` y despliegue solo con pedido y autorización del owner. |
+| **Referencias** | `__tests__/heroCredential.test.tsx` (2); tsc, lint y 131 tests en verde; Playwright 320/360/390/768/1024/1440 sin scroll horizontal ni errores. |
+
+---
+
 ### LOG-20261208-011
 
 | Campo           | Valor |
