@@ -58,6 +58,9 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
+        <noscript>
+          <style>{'[data-motion-reveal]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
       </head>
       <body className={inter.className}>
         <GoogleAnalytics />
