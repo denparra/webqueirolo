@@ -43,25 +43,25 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
                                     />
                                 )}
                             </div>
-                    </div>
+                        </div>
 
-                    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t-4 border-gray-900 p-4 sm:p-5" aria-live="polite">
-                        <div className="min-w-0">
-                            <p className="display text-xl text-gray-900 sm:text-2xl">{name}</p>
-                            <p className="mt-1 text-sm tabular-nums text-gray-600">
-                                {[unit.version, unit.year, formatKilometers(unit.km)].filter(Boolean).join(' · ')}
-                            </p>
+                        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t-4 border-gray-900 p-4 sm:p-5" aria-live="polite">
+                            <div className="min-w-0">
+                                <p className="display text-xl text-gray-900 sm:text-2xl">{name}</p>
+                                <p className="mt-1 text-sm tabular-nums text-gray-600">
+                                    {[unit.version, unit.year, formatKilometers(unit.km)].filter(Boolean).join(' · ')}
+                                </p>
+                            </div>
+                            <div className="flex items-center gap-4">
+                                <p className="display text-2xl tabular-nums text-primary-700 sm:text-3xl">{formatCurrency(unit.price)}</p>
+                                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-900 text-white transition-transform motion-safe:group-hover:translate-x-1">
+                                    <ArrowRightIcon className="h-5 w-5" aria-hidden="true" />
+                                    <span className="sr-only">Ver este auto</span>
+                                </span>
+                            </div>
                         </div>
-                        <div className="flex items-center gap-4">
-                            <p className="display text-2xl tabular-nums text-primary-700 sm:text-3xl">{formatCurrency(unit.price)}</p>
-                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-900 text-white transition-transform motion-safe:group-hover:translate-x-1">
-                                <ArrowRightIcon className="h-5 w-5" aria-hidden="true" />
-                                <span className="sr-only">Ver este auto</span>
-                            </span>
-                        </div>
-                    </div>
-                </Link>
-            </div>
+                    </Link>
+                </div>
             </div>
 
             {units.length > 1 && (
