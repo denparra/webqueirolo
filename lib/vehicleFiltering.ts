@@ -1,5 +1,6 @@
 // Pure catalog filtering helpers. No Sanity or next-sanity imports, so Jest can load them.
 import { VEHICLE_CATEGORIES } from '@/lib/constants/vehicleCategories'
+import { DEFAULT_VEHICLE_FILTERS } from '@/lib/constants/vehicleFilters'
 import type { Vehicle, VehicleFilters } from '@/lib/types'
 
 export interface CategoryOption {
@@ -14,6 +15,40 @@ export function normalizeFilterValue(value: string | null | undefined): string {
         .toLowerCase()
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
+}
+
+const NUMERIC_FILTERS = ['priceMin', 'priceMax', 'yearMin', 'yearMax', 'kmMax'] as const
+
+export function parseVehicleFilters(params: Pick<URLSearchParams, 'get' | 'getAll'>): VehicleFilters {
+    const filters: VehicleFilters = {
+        ...DEFAULT_VEHICLE_FILTERS,
+        categories: params.getAll('category').map(normalizeFilterValue),
+        brands: params.getAll('brand'),
+        transmissions: params.getAll('transmission'),
+        fuelTypes: params.getAll('fuel'),
+    }
+
+    for (const key of NUMERIC_FILTERS) {
+        const value = params.get(key)
+        if (value && Number.isFinite(Number(value))) filters[key] = Number(value)
+    }
+
+    return filters
+}
+
+/** Query string without `?`. Default values are omitted. */
+export function serializeVehicleFilters(filters: VehicleFilters): string {
+    const params = new URLSearchParams()
+
+    filters.categories.forEach((category) => params.append('category', category))
+    filters.brands.forEach((brand) => params.append('brand', brand))
+    for (const key of NUMERIC_FILTERS) {
+        if (filters[key] !== DEFAULT_VEHICLE_FILTERS[key]) params.set(key, String(filters[key]))
+    }
+    filters.transmissions.forEach((transmission) => params.append('transmission', transmission))
+    filters.fuelTypes.forEach((fuel) => params.append('fuel', fuel))
+
+    return params.toString()
 }
 
 export function filterVehicles(vehicles: Vehicle[], filters: VehicleFilters): Vehicle[] {

@@ -1,10 +1,10 @@
 'use client'
 
-import { useState, useEffect, useRef, Suspense } from 'react'
-import { useSearchParams, useRouter } from 'next/navigation'
+import { useMemo, useRef, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { VehicleFilters as Filters, Vehicle } from '@/lib/types'
 import { DEFAULT_VEHICLE_FILTERS } from '@/lib/constants/vehicleFilters'
-import { filterVehicles, normalizeFilterValue } from '@/lib/vehicleFiltering'
+import { filterVehicles, parseVehicleFilters, serializeVehicleFilters } from '@/lib/vehicleFiltering'
 import { VehicleCard } from '@/components/vehicles/VehicleCard'
 import { VehicleFilters } from '@/components/vehicles/VehicleFilters'
 
@@ -16,21 +16,18 @@ interface VehicleListingClientProps {
 }
 
 function VehicleListingContent({ initialVehicles, loadError }: VehicleListingClientProps) {
-    const router = useRouter()
     const searchParams = useSearchParams()
 
-    // Initialize filters from URL params
-    const [filters, setFilters] = useState<Filters>(() => ({
-        categories: searchParams.getAll('category').map(normalizeFilterValue),
-        brands: searchParams.getAll('brand'),
-        priceMin: Number(searchParams.get('priceMin')) || DEFAULT_VEHICLE_FILTERS.priceMin,
-        priceMax: Number(searchParams.get('priceMax')) || DEFAULT_VEHICLE_FILTERS.priceMax,
-        yearMin: Number(searchParams.get('yearMin')) || DEFAULT_VEHICLE_FILTERS.yearMin,
-        yearMax: Number(searchParams.get('yearMax')) || DEFAULT_VEHICLE_FILTERS.yearMax,
-        kmMax: Number(searchParams.get('kmMax')) || DEFAULT_VEHICLE_FILTERS.kmMax,
-        transmissions: searchParams.getAll('transmission'),
-        fuelTypes: searchParams.getAll('fuel'),
-    }))
+    // La URL es la única fuente de verdad: «Atrás», «Adelante» y los enlaces del menú
+    // cambian los filtros sin desmontar este componente.
+    const filters = useMemo(() => parseVehicleFilters(searchParams), [searchParams])
+
+    // Next sincroniza history.pushState con useSearchParams sin volver a pedir la página.
+    const setFilters = (next: Filters) => {
+        const queryString = serializeVehicleFilters(next)
+        if (queryString === serializeVehicleFilters(filters)) return
+        window.history.pushState(null, '', queryString ? `/vehiculos?${queryString}` : '/vehiculos')
+    }
 
     // Datos provistos por el servidor (sin fetch en cliente)
     const allVehicles = initialVehicles
@@ -42,31 +39,6 @@ function VehicleListingContent({ initialVehicles, loadError }: VehicleListingCli
         setFilters(DEFAULT_VEHICLE_FILTERS)
         countRef.current?.focus()
     }
-
-    // Update URL when filters change
-    useEffect(() => {
-        const params = new URLSearchParams()
-
-        filters.categories.forEach((category) => params.append('category', category))
-        filters.brands.forEach((brand) => params.append('brand', brand))
-        if (filters.priceMin !== DEFAULT_VEHICLE_FILTERS.priceMin)
-            params.set('priceMin', String(filters.priceMin))
-        if (filters.priceMax !== DEFAULT_VEHICLE_FILTERS.priceMax)
-            params.set('priceMax', String(filters.priceMax))
-        if (filters.yearMin !== DEFAULT_VEHICLE_FILTERS.yearMin)
-            params.set('yearMin', String(filters.yearMin))
-        if (filters.yearMax !== DEFAULT_VEHICLE_FILTERS.yearMax)
-            params.set('yearMax', String(filters.yearMax))
-        if (filters.kmMax !== DEFAULT_VEHICLE_FILTERS.kmMax)
-            params.set('kmMax', String(filters.kmMax))
-        filters.transmissions.forEach((trans) => params.append('transmission', trans))
-        filters.fuelTypes.forEach((fuel) => params.append('fuel', fuel))
-
-        const queryString = params.toString()
-        // Sin cambios respecto de la URL actual (primer montaje): no duplicar el historial.
-        if (queryString === new URLSearchParams(window.location.search).toString()) return
-        router.push(`/vehiculos${queryString ? `?${queryString}` : ''}`, { scroll: false })
-    }, [filters, router])
 
     if (loadError) {
         return (

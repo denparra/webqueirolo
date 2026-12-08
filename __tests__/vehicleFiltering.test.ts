@@ -1,7 +1,13 @@
 /**
  * @jest-environment node
  */
-import { filterVehicles, getCategoryOptions, normalizeFilterValue } from '@/lib/vehicleFiltering'
+import {
+    filterVehicles,
+    getCategoryOptions,
+    normalizeFilterValue,
+    parseVehicleFilters,
+    serializeVehicleFilters,
+} from '@/lib/vehicleFiltering'
 import { DEFAULT_VEHICLE_FILTERS } from '@/lib/constants/vehicleFilters'
 import type { Vehicle } from '@/lib/types'
 
@@ -114,5 +120,38 @@ describe('getCategoryOptions', () => {
     it('puts unknown categories last, alphabetically', () => {
         const options = getCategoryOptions([...of('Zeta', 1), ...of('Casa rodante', 1), ...of('SUV', 1)])
         expect(options.map((option) => option.slug)).toEqual(['suv', 'casa rodante', 'zeta'])
+    })
+})
+
+describe('filters in the URL', () => {
+    it('returns the defaults for an empty query', () => {
+        expect(parseVehicleFilters(new URLSearchParams(''))).toEqual(DEFAULT_VEHICLE_FILTERS)
+        expect(serializeVehicleFilters(DEFAULT_VEHICLE_FILTERS)).toBe('')
+    })
+
+    it('round-trips every filter, including a zero kilometre limit', () => {
+        const filters = {
+            ...DEFAULT_VEHICLE_FILTERS,
+            categories: ['suv', 'camioneta'],
+            brands: ['mazda'],
+            priceMin: 6_000_000,
+            priceMax: 20_000_000,
+            yearMin: 2015,
+            yearMax: 2022,
+            kmMax: 0,
+            transmissions: ['automatico'],
+            fuelTypes: ['diesel'],
+        }
+
+        const query = serializeVehicleFilters(filters)
+
+        expect(parseVehicleFilters(new URLSearchParams(query))).toEqual(filters)
+    })
+
+    it('normalizes categories and ignores non numeric limits', () => {
+        const parsed = parseVehicleFilters(new URLSearchParams('category=SED%C3%81N&priceMin=abc'))
+
+        expect(parsed.categories).toEqual(['sedan'])
+        expect(parsed.priceMin).toBe(DEFAULT_VEHICLE_FILTERS.priceMin)
     })
 })
