@@ -24,6 +24,7 @@ const config: Config = {
     },
     extend: {
       colors: {
+        studio: '#EEF0F2', // Backdrop behind vehicle photos
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
@@ -87,6 +88,7 @@ const config: Config = {
         '2xl': '24px',
       },
       fontFamily: {
+        display: ['var(--font-display)', 'Inter', 'sans-serif'],
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
       },
       fontSize: {

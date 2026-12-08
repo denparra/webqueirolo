@@ -39,6 +39,22 @@
 
 /* Shared action button: darker red keeps white text readable. */
 @layer components {
+  /* Headline treatment borrowed from the logo: wide, heavy and leaning forward. */
+  .display {
+    @apply font-display;
+    font-stretch: 122%;
+    font-style: italic;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  /* The single brand shape: the leaning parallelogram behind the logo. */
+  .slant {
+    clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+  }
+
   .btn-action {
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-primary-action px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2;
   }
