@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { Card, CardContent } from '@/components/ui/card'
+import { PageHeader } from '@/components/shared/PageHeader'
 import { FadeIn } from '@/components/animations/FadeIn'
 import { SlideUp } from '@/components/animations/SlideUp'
 import { CheckCircleIcon, StarIcon } from '@heroicons/react/24/solid'
@@ -29,25 +30,7 @@ export default function AboutPage() {
 
     return (
         <div className="min-h-screen bg-white">
-            {/* Hero Section */}
-            <section className="relative h-[400px] flex items-center justify-center bg-zinc-900 text-white overflow-hidden">
-                <div className="absolute inset-0 bg-black/60 z-10" />
-                <Image
-                    src="/images/showroom.jpg" // Placeholder
-                    alt="Showroom Queirolo Autos"
-                    fill
-                    className="object-cover"
-                    priority
-                />
-                <div className="relative z-20 container mx-auto px-4 text-center">
-                    <FadeIn>
-                        <h1 className="text-4xl md:text-6xl font-bold mb-4">Más que una Automotora</h1>
-                        <p className="text-xl md:text-2xl text-gray-200 max-w-2xl mx-auto">
-                            Conoce nuestra historia y el compromiso que nos mueve.
-                        </p>
-                    </FadeIn>
-                </div>
-            </section>
+            <PageHeader title="Más que una automotora" description="Conoce nuestra historia y el compromiso que nos mueve." />
 
             {/* History Section */}
             <section className="py-20">
@@ -64,7 +47,7 @@ export default function AboutPage() {
                             </div>
                         </SlideUp>
                         <SlideUp delay={0.2} className="space-y-6">
-                            <h2 className="text-3xl font-bold text-gray-900">Nuestra Historia</h2>
+                            <h2 className="display text-3xl text-gray-900">Nuestra Historia</h2>
                             <div className="space-y-4 text-gray-600">
                                 <p>
                                     Queirolo Autos nace en los años 50-60, fundada por Don Mario Queirolo Stagnaro, quien comenzó con Frenos Queirolo, un local ubicado en el centro de Santiago dedicado a la reparación de frenos y la importación de autos y repuestos.
@@ -126,7 +109,7 @@ export default function AboutPage() {
             <section className="py-16">
                 <div className="container mx-auto px-4">
                     <div className="rounded-lg bg-primary-50 p-8">
-                        <h2 className="mb-4 text-3xl font-bold text-gray-900">Garantía Disponible</h2>
+                        <h2 className="mb-4 display text-3xl text-gray-900">Garantía Disponible</h2>
                         <p className="text-gray-700">
                             En Queirolo Autos trabajamos con GarantíaTotal.com, una empresa reconocida en protección de vehículos usados. La garantía cubre fallas mecánicas en sistemas importantes, incluye repuestos y mano de obra, y cuenta con red de talleres a nivel nacional.
                         </p>
@@ -142,7 +125,7 @@ export default function AboutPage() {
                 <div className="container mx-auto px-4">
                     <SlideUp>
                         <div className="text-center mb-12">
-                            <h2 className="text-3xl font-bold text-gray-900 mb-4">Conoce a Nuestro Equipo</h2>
+                            <h2 className="display text-3xl text-gray-900 mb-4">Conoce a Nuestro Equipo</h2>
                             <p className="text-gray-600 max-w-2xl mx-auto">
                                 Un equipo familiar listo para acompañarte en la búsqueda de tu próximo auto.
                             </p>

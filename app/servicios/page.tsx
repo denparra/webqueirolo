@@ -12,6 +12,7 @@ import {
 } from '@heroicons/react/24/outline'
 import siteConfig from '@/config'
 import { Metadata } from 'next'
+import { PageHeader } from '@/components/shared/PageHeader'
 import { SchemaScript } from '@/components/shared/SchemaScript'
 import { generateFAQSchema } from '@/lib/seo'
 
@@ -46,20 +47,13 @@ const serviciosFaqs = [
 
 export default function ServiciosPage() {
     return (
-        <div className="min-h-screen bg-gray-50 py-12">
+        <div className="min-h-screen bg-gray-50">
             {/* JSON-LD: preguntas frecuentes (rich result) */}
             <SchemaScript schema={generateFAQSchema(serviciosFaqs)} />
 
-            <div className="container mx-auto px-4">
-                {/* Header */}
-                <div className="mb-12 text-center">
-                    <h1 className="mb-4 text-4xl font-bold text-gray-900 lg:text-5xl">
-                        Servicios
-                    </h1>
-                    <p className="mx-auto max-w-2xl text-lg text-gray-600">
-                        Conoce cómo podemos ayudarte
-                    </p>
-                </div>
+            <PageHeader title="Servicios" description="Conoce cómo podemos ayudarte" />
+
+            <div className="container mx-auto px-4 py-12">
 
                 {/* Tabs */}
                 <Tabs defaultValue="financiamiento" className="mx-auto max-w-6xl">

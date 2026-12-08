@@ -1,7 +1,6 @@
 import { Metadata } from 'next'
-import Image from 'next/image'
 import { ContactForm } from '@/components/forms/ContactForm'
-import { FadeIn } from '@/components/animations/FadeIn'
+import { PageHeader } from '@/components/shared/PageHeader'
 import { SlideUp } from '@/components/animations/SlideUp'
 import { MapPinIcon, PhoneIcon, EnvelopeIcon, ClockIcon } from '@heroicons/react/24/outline'
 import LazyContactMap from '@/components/maps/LazyContactMap'
@@ -15,26 +14,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
     return (
         <div className="min-h-screen bg-white">
-            {/* Hero Section */}
-            <section className="relative h-[300px] flex items-center justify-center bg-gray-900 text-white overflow-hidden">
-                <div className="absolute inset-0 bg-black/50 z-10" />
-                <div className="absolute inset-0 bg-gradient-to-r from-primary-900/50 to-transparent z-10" />
-                <Image
-                    src="/images/showroom.jpg" // Ensuring we use a valid placeholder or image
-                    alt="Contacto Queirolo Autos"
-                    fill
-                    className="object-cover"
-                    priority
-                />
-                <div className="relative z-20 container mx-auto px-4 text-center">
-                    <FadeIn>
-                        <h1 className="text-4xl md:text-5xl font-bold mb-4">Contáctanos</h1>
-                        <p className="text-xl text-gray-200 max-w-2xl mx-auto">
-                            Estamos aquí para ayudarte a encontrar tu próximo auto
-                        </p>
-                    </FadeIn>
-                </div>
-            </section>
+            <PageHeader title="Contáctanos" description="Estamos aquí para ayudarte a encontrar tu próximo auto" />
 
             <section className="py-20">
                 <div className="container mx-auto px-4">
@@ -42,7 +22,7 @@ export default function ContactPage() {
                         {/* Contact Info & Map */}
                         <SlideUp className="space-y-8">
                             <div>
-                                <h2 className="text-3xl font-bold text-gray-900 mb-6">Información de Contacto</h2>
+                                <h2 className="display text-3xl text-gray-900 mb-6">Información de Contacto</h2>
                                 <div className="grid gap-6">
                                     {/* Address */}
                                     <div className="flex items-start gap-4 p-6 bg-gray-50 rounded-2xl">
