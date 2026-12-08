@@ -10,6 +10,21 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261208-011
+
+| Campo           | Valor |
+|-----------------|-------|
+| **ID**          | LOG-20261208-011 |
+| **Fecha**       | 2026-12-08 |
+| **Tipo**        | ACTION |
+| **Contexto**    | Despliegue a producción de LOG-20261208-009 y -010 (rotación de portada, icono de WhatsApp, halo y barra de progreso), autorizado por el owner. |
+| **Acuerdo/resultado** | `main` `d714dd0` → `build-destino` run 48174524354 en verde → `deploy-app sitio sha256:54a512ce12efcd0b5b67349536c0fcad257f7ab8fd9c46ed56efe03455350afb` en el VPS, contenedor healthy. Anterior: `sha256:148f69b0…9875`. |
+| **Impacto**     | www.queirolo.cl sirve la versión nueva. Sin migraciones ni cambios de secretos. |
+| **Siguiente paso** | Ninguno. Vuelta atrás: `deploy-app sitio "$(cat /srv/apps/sitio/.deploy/previous)"`. |
+| **Referencias** | Medido desde fuera: `/api/health` ok; 5 páginas 200; la portada rota sola, con barra, pausa e icono de WhatsApp, a 1440 y 390 px sin scroll horizontal ni errores. Registro del servidor en la carpeta `vps` (BITACORA 28r). |
+
+---
+
 ### LOG-20261208-010
 
 | Campo           | Valor |
