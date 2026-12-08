@@ -73,7 +73,7 @@ export function FinancingForm() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle id="financing-form-title">Solicitar Evaluación</CardTitle>
+                <CardTitle id="financing-form-title" className="display text-xl">Solicitar Evaluación</CardTitle>
                 <CardDescription id="financing-form-desc">
                     Completa el formulario con tus datos.
                 </CardDescription>
@@ -280,6 +280,7 @@ export function FinancingForm() {
 
                     <Button
                         type="submit"
+                        variant="whatsapp"
                         className="w-full"
                         disabled={isSubmitting || isSubmitted}
                         aria-disabled={isSubmitting || isSubmitted}

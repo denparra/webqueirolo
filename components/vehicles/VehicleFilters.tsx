@@ -9,7 +9,8 @@ import {
     VEHICLE_FILTERS_YEAR_MAX_DEFAULT,
 } from '@/lib/constants/vehicleFilters'
 import { formatCurrency } from '@/lib/utils'
-import { getCategoryOptions } from '@/lib/vehicleFiltering'
+import { getCategoryOptions, getPaymentOptions } from '@/lib/vehicleFiltering'
+import siteConfig from '@/config'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { XMarkIcon, FunnelIcon } from '@heroicons/react/24/outline'
@@ -29,6 +30,7 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
 
     // Compute filter options dynamically from actual vehicles
     const categoryOptions = useMemo(() => getCategoryOptions(allVehicles), [allVehicles])
+    const paymentOptions = useMemo(() => getPaymentOptions(allVehicles), [allVehicles])
 
     const brandOptions = useMemo(() => {
         if (!allVehicles || !allVehicles.length) return []
@@ -113,6 +115,7 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
             yearMin: DEFAULT_VEHICLE_FILTERS.yearMin,
             yearMax: VEHICLE_FILTERS_YEAR_MAX_DEFAULT,
             kmMax: DEFAULT_VEHICLE_FILTERS.kmMax,
+            paymentMax: 0,
             transmissions: [],
             fuelTypes: [],
         })
@@ -127,16 +130,17 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
         filters.priceMax !== DEFAULT_VEHICLE_FILTERS.priceMax ||
         filters.yearMin !== DEFAULT_VEHICLE_FILTERS.yearMin ||
         filters.yearMax !== VEHICLE_FILTERS_YEAR_MAX_DEFAULT ||
-        filters.kmMax !== DEFAULT_VEHICLE_FILTERS.kmMax
+        filters.kmMax !== DEFAULT_VEHICLE_FILTERS.kmMax ||
+        filters.paymentMax !== 0
 
     const filterContent = (
         <>
-            <div className="mb-6 flex items-center justify-between">
-                <h2 className="text-xl font-semibold text-gray-900">Filtrar Resultados</h2>
+            <div className="mb-6 flex items-baseline justify-between gap-3">
+                <h2 className="display text-xl text-gray-900">Filtrar resultados</h2>
                 {hasActiveFilters && (
                     <button
                         onClick={clearAllFilters}
-                        className="text-sm font-medium text-primary-600 hover:text-primary-700"
+                        className="shrink-0 whitespace-nowrap text-sm font-medium text-gray-700 underline underline-offset-4 hover:text-gray-900"
                     >
                         Limpiar Todo
                     </button>
@@ -161,6 +165,35 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
                                         className="sr-only"
                                     />
                                     {category.label} ({category.count})
+                                </label>
+                            ))}
+                        </div>
+                    </fieldset>
+                )}
+
+                {/* Monthly payment filter */}
+                {paymentOptions.length > 0 && (
+                    <fieldset>
+                        <legend className="mb-1 block font-medium text-gray-900">Cuota mensual</legend>
+                        <p className="mb-3 text-xs text-gray-500">{siteConfig.loanSimulation.disclaimerShort}</p>
+                        <div className="flex flex-wrap gap-2">
+                            {paymentOptions.map((option) => (
+                                <label
+                                    key={option.value}
+                                    className="cursor-pointer rounded-full border border-gray-300 px-3 py-1.5 text-sm tabular-nums text-gray-700 transition-colors has-[:checked]:border-gray-900 has-[:checked]:bg-gray-900 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-600 has-[:focus-visible]:ring-offset-2"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={filters.paymentMax === option.value}
+                                        onChange={() =>
+                                            onFiltersChange({
+                                                ...filters,
+                                                paymentMax: filters.paymentMax === option.value ? 0 : option.value,
+                                            })
+                                        }
+                                        className="sr-only"
+                                    />
+                                    Hasta {formatCurrency(option.value)} ({option.count})
                                 </label>
                             ))}
                         </div>
@@ -325,7 +358,7 @@ export function VehicleFilters({ filters, onFiltersChange, resultCount, allVehic
                     <div className="absolute inset-0 bg-black/50" onClick={() => setIsOpen(false)} />
                     <div className="absolute bottom-0 left-0 right-0 max-h-[90vh] overflow-y-auto rounded-t-2xl bg-white p-6">
                         <div className="mb-4 flex items-center justify-between">
-                            <h2 className="text-xl font-semibold">Filtros</h2>
+                            <h2 className="display text-xl text-gray-900">Filtros</h2>
                             <button
                                 onClick={() => setIsOpen(false)}
                                 className="rounded-full p-2 hover:bg-gray-100"

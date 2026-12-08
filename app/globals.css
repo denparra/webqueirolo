@@ -10,7 +10,7 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 6 78% 57%;
+    --primary: 0 97% 47%;
     --primary-foreground: 0 0% 100%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
@@ -22,7 +22,7 @@
     --destructive-foreground: 0 0% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 6 78% 57%;
+    --ring: 0 97% 47%;
     --radius: 0.5rem;
   }
 }
@@ -56,14 +56,14 @@
   }
 
   .btn-action {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-primary-action px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary-action px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2;
   }
 }
 
 /* Custom gradient utilities */
 @layer utilities {
   .bg-gradient-primary {
-    background: linear-gradient(135deg, #E63946 0%, #D62828 100%);
+    background: #C40303;
   }
 
   .bg-gradient-dark {

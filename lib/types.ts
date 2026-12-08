@@ -51,6 +51,8 @@ export interface VehicleFilters {
   yearMin: number
   yearMax: number
   kmMax: number
+  /** Maximum reference monthly payment; 0 means no limit. */
+  paymentMax: number
   transmissions: string[]
   fuelTypes: string[]
 }

@@ -36,12 +36,12 @@ const config: Config = {
           200: '#FECACA',
           300: '#FCA5A5',
           400: '#F87171',
-          500: '#E63946', // Main brand color
-          action: '#C1121F', // Buttons with white text
-          600: '#D62828',
-          700: '#B91C1C',
-          800: '#991B1B',
-          900: '#7F1D1D',
+          500: '#EB0404', // Logo red, sampled from the logo file
+          action: '#C40303', // Buttons with white text (contrast 6:1)
+          600: '#D40404',
+          700: '#B00303',
+          800: '#8F0202',
+          900: '#6B0202',
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
         },

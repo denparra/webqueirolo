@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getVehicles, getVehicleBySlug } from '@/lib/vehicles'
 import { formatCurrency, formatKilometers, getWhatsAppUrl } from '@/lib/utils'
+import { getVehicleInquiryMessage } from '@/lib/vehicleWhatsApp'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -107,10 +108,10 @@ export default async function VehicleDetailPage({ params }: { params: { slug: st
     const vehicleTitle = `${vehicle.brand} ${vehicle.model}${vehicle.version ? ` ${vehicle.version}` : ''} ${vehicle.year}`
     const vehicleUrl = `${siteConfig.url}/vehiculos/${vehicle.slug}`
 
-    const whatsappMessage = `Hola, me interesa el ${vehicleTitle}`
+    const whatsappMessage = getVehicleInquiryMessage(vehicle)
     const whatsappUrl = getWhatsAppUrl(siteConfig.contact.whatsapp, whatsappMessage)
 
-    const visitMessage = `Hola, quiero agendar una visita para ver el ${vehicleTitle}`
+    const visitMessage = `Hola, quiero agendar una visita para ver el ${vehicleTitle}: ${vehicleUrl}`
     const visitUrl = getWhatsAppUrl(siteConfig.contact.whatsapp, visitMessage)
 
     const breadcrumbSchema = generateBreadcrumbSchema([
@@ -190,37 +191,43 @@ export default async function VehicleDetailPage({ params }: { params: { slug: st
                             {/* Contact Card */}
                             <Card>
                                 <CardHeader>
-                                <CardTitle>¿Te interesa este vehículo?</CardTitle>
+                                    <CardTitle className="display text-xl">¿Te interesa este vehículo?</CardTitle>
                                 </CardHeader>
-                                <CardContent className="space-y-3">
-                                    <Button variant="secondary" className="w-full border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white" asChild>
+                                <CardContent className="space-y-4">
+                                    <Button variant="whatsapp" size="lg" className="w-full" asChild>
                                         <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                                             <ChatBubbleLeftRightIcon className="mr-2 h-5 w-5" />
                                             Consultar por WhatsApp
                                         </a>
                                     </Button>
-                                    <ShareWhatsAppButton
-                                        vehicleName={vehicleTitle}
-                                        vehicleUrl={vehicleUrl}
-                                        className="w-full"
-                                    />
-                                    <Button variant="outline" className="w-full" asChild>
-                                        <a href={visitUrl} target="_blank" rel="noopener noreferrer">
-                                            Agendar Visita
-                                        </a>
-                                    </Button>
-                                    <Button variant="outline" className="w-full" asChild>
-                                        <a href="/servicios#financiamiento">
-                                            Consultar Financiamiento
-                                        </a>
-                                    </Button>
+                                    <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-medium text-gray-700">
+                                        <li>
+                                            <a href={visitUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-gray-900">
+                                                Agendar visita
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/servicios#financiamiento" className="underline underline-offset-4 hover:text-gray-900">
+                                                Consultar financiamiento
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <ShareWhatsAppButton
+                                                vehicleName={vehicleTitle}
+                                                vehicleUrl={vehicleUrl}
+                                                variant="link"
+                                                label="Compartir"
+                                                className="h-auto p-0 text-sm font-medium text-gray-700 underline hover:text-gray-900 [&_svg]:mr-1 [&_svg]:h-4 [&_svg]:w-4"
+                                            />
+                                        </li>
+                                    </ul>
                                 </CardContent>
                             </Card>
 
                             {/* Mini Calculator */}
                             <Card>
                                 <CardHeader>
-                                    <CardTitle className="text-lg">Simula tu Cuota</CardTitle>
+                                    <CardTitle className="display text-lg">Simula tu Cuota</CardTitle>
                                 </CardHeader>
                                 <CardContent>
                                     <p className="mb-4 text-sm text-gray-600">
@@ -229,7 +236,7 @@ export default async function VehicleDetailPage({ params }: { params: { slug: st
                                             {siteConfig.loanSimulation.disclaimerShort}
                                         </span>
                                     </p>
-                                    <Button variant="secondary" className="w-full" asChild>
+                                    <Button variant="quiet" className="w-full" asChild>
                                         <a href="#calculadora">Ver Calculadora Completa</a>
                                     </Button>
                                 </CardContent>

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Vehicle } from '@/lib/types'
 import { useState, useEffect } from 'react'
 import { formatCurrency, formatKilometers, getWhatsAppUrl } from '@/lib/utils'
+import { getVehicleInquiryMessage } from '@/lib/vehicleWhatsApp'
 import siteConfig from '@/config'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -26,10 +27,7 @@ interface VehicleCardProps {
 }
 
 export function VehicleCard({ vehicle, priority = false }: VehicleCardProps) {
-    const whatsappUrl = getWhatsAppUrl(
-        siteConfig.contact.whatsapp,
-        `Hola, me interesa el ${vehicle.brand} ${vehicle.model}${vehicle.version ? ` ${vehicle.version}` : ''} ${vehicle.year}`
-    )
+    const whatsappUrl = getWhatsAppUrl(siteConfig.contact.whatsapp, getVehicleInquiryMessage(vehicle))
 
     // Favorites Store
     const { isFavorite, toggleFavorite } = useFavorites()

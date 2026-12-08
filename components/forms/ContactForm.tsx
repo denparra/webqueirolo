@@ -44,7 +44,7 @@ export function ContactForm() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle id="contact-form-title">Contáctanos</CardTitle>
+                <CardTitle id="contact-form-title" className="display text-xl">Contáctanos</CardTitle>
                 <CardDescription id="contact-form-desc">
                     Déjanos tus datos y te contactaremos pronto.
                 </CardDescription>
@@ -138,6 +138,7 @@ export function ContactForm() {
 
                     <Button
                         type="submit"
+                        variant="whatsapp"
                         className="w-full"
                         disabled={isSubmitting || isSubmitted}
                         aria-disabled={isSubmitting || isSubmitted}

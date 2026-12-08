@@ -65,7 +65,7 @@ export function ConsignmentForm() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle id="consignment-form-title">Solicitar Evaluación para Consignación</CardTitle>
+                <CardTitle id="consignment-form-title" className="display text-xl">Solicitar Evaluación para Consignación</CardTitle>
                 <CardDescription id="consignment-form-desc">
                     Déjanos los datos de tu vehículo y te contactaremos para coordinar la evaluación.
                 </CardDescription>
@@ -248,6 +248,7 @@ export function ConsignmentForm() {
 
                     <Button
                         type="submit"
+                        variant="whatsapp"
                         className="w-full"
                         disabled={isSubmitting || isSubmitted}
                         aria-disabled={isSubmitting || isSubmitted}

@@ -10,6 +10,20 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261208-005
+
+| Campo | Valor |
+|---|---|
+| Fecha / Tipo | 2026-12-08 / ACTION |
+| Contexto | El owner aprobó unificar la identidad visual y agregar funciones de valor. |
+| Acuerdo/resultado | Rojo del logo (`#EB0404`) como color de marca, botones planos, WhatsApp uniforme, títulos en Archivo, una acción principal en la ficha, filtro por cuota mensual y mensajes de WhatsApp con precio y enlace. Protocolo de fotos documentado. |
+| Impacto | Sitio público; `/admin` hereda el rojo nuevo y los botones planos. No desplegado. |
+| Pruebas | `lint`, `tsc`, 118 tests y `build` correctos; recorrido en navegador a 390 y 1440 px. |
+| Pendiente | Reseñas de Google e inspección por auto: requieren datos o decisión del owner (ODD L15). |
+| Referencias | [ODD visual](../odd/tasks/visual-showroom-queirolo.md) (L13–L15), [protocolo de fotos](reference/protocolo-fotos.md) |
+
+---
+
 ### LOG-20261208-004
 
 | Campo | Valor |

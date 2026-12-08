@@ -18,6 +18,7 @@ export const DEFAULT_VEHICLE_FILTERS: VehicleFilters = {
   yearMin: VEHICLE_FILTERS_YEAR_MIN_DEFAULT,
   yearMax: VEHICLE_FILTERS_YEAR_MAX_DEFAULT,
   kmMax: VEHICLE_FILTERS_KM_MAX_DEFAULT,
+  paymentMax: 0,
   transmissions: [],
   fuelTypes: [],
 }

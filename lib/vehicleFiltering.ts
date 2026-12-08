@@ -17,7 +17,36 @@ export function normalizeFilterValue(value: string | null | undefined): string {
         .replace(/[\u0300-\u036f]/g, '')
 }
 
-const NUMERIC_FILTERS = ['priceMin', 'priceMax', 'yearMin', 'yearMax', 'kmMax'] as const
+const NUMERIC_FILTERS = ['priceMin', 'priceMax', 'yearMin', 'yearMax', 'kmMax', 'paymentMax'] as const
+
+/** URL names; only the payment limit uses a Spanish key, the rest keep their historic names. */
+const URL_KEYS: Record<(typeof NUMERIC_FILTERS)[number], string> = {
+    priceMin: 'priceMin',
+    priceMax: 'priceMax',
+    yearMin: 'yearMin',
+    yearMax: 'yearMax',
+    kmMax: 'kmMax',
+    paymentMax: 'cuotaMax',
+}
+
+/** Monthly payment limits offered to shoppers, in CLP. */
+export const PAYMENT_LIMITS = [250_000, 350_000, 500_000, 700_000] as const
+
+export interface PaymentOption {
+    value: number
+    count: number
+}
+
+/** Limits that narrow the stock: each one adds vehicles over the previous and none returns everything. */
+export function getPaymentOptions(vehicles: Pick<Vehicle, 'monthlyPayment'>[]): PaymentOption[] {
+    const options: PaymentOption[] = []
+    for (const value of PAYMENT_LIMITS) {
+        const count = vehicles.filter((vehicle) => vehicle.monthlyPayment <= value).length
+        const previous = options[options.length - 1]?.count ?? 0
+        if (count > previous && count < vehicles.length) options.push({ value, count })
+    }
+    return options
+}
 
 export function parseVehicleFilters(params: Pick<URLSearchParams, 'get' | 'getAll'>): VehicleFilters {
     const filters: VehicleFilters = {
@@ -29,7 +58,7 @@ export function parseVehicleFilters(params: Pick<URLSearchParams, 'get' | 'getAl
     }
 
     for (const key of NUMERIC_FILTERS) {
-        const value = params.get(key)
+        const value = params.get(URL_KEYS[key])
         if (value && Number.isFinite(Number(value))) filters[key] = Number(value)
     }
 
@@ -43,7 +72,7 @@ export function serializeVehicleFilters(filters: VehicleFilters): string {
     filters.categories.forEach((category) => params.append('category', category))
     filters.brands.forEach((brand) => params.append('brand', brand))
     for (const key of NUMERIC_FILTERS) {
-        if (filters[key] !== DEFAULT_VEHICLE_FILTERS[key]) params.set(key, String(filters[key]))
+        if (filters[key] !== DEFAULT_VEHICLE_FILTERS[key]) params.set(URL_KEYS[key], String(filters[key]))
     }
     filters.transmissions.forEach((transmission) => params.append('transmission', transmission))
     filters.fuelTypes.forEach((fuel) => params.append('fuel', fuel))
@@ -62,6 +91,7 @@ export function filterVehicles(vehicles: Vehicle[], filters: VehicleFilters): Ve
         if (vehicle.price < filters.priceMin || vehicle.price > filters.priceMax) return false
         if (vehicle.year < filters.yearMin || vehicle.year > filters.yearMax) return false
         if (vehicle.km > filters.kmMax) return false
+        if (filters.paymentMax > 0 && vehicle.monthlyPayment > filters.paymentMax) return false
         if (
             filters.transmissions.length > 0 &&
             !filters.transmissions.includes(vehicle.transmission.toLowerCase().replace('á', 'a'))

@@ -23,7 +23,7 @@ export function LoanCalculator({ initialPrice = 25000000, onRequestCredit }: Loa
 
     return (
         <div className="rounded-xl border border-gray-200 bg-white p-6 lg:p-8">
-            <h3 className="mb-6 text-2xl font-bold text-gray-900">
+            <h3 className="display mb-6 text-2xl text-gray-900">
                 Simula tu Cuota
             </h3>
 
