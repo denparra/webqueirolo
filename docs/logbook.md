@@ -10,6 +10,21 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261208-009
+
+| Campo           | Valor |
+|-----------------|-------|
+| **ID**          | LOG-20261208-009 |
+| **Fecha**       | 2026-12-08 |
+| **Tipo**        | ACTION |
+| **Contexto**    | Pedido del owner: que la foto de la portada cambie sola (antes solo cambiaba al tocar una miniatura) y reemplazar el globo de chat por el icono de WhatsApp en todas las vistas. Rama `feat/hero-autoplay-whatsapp-icon`. |
+| **Acuerdo/resultado** | `HeroShowcase` rota los autos destacados cada 6 s. Se pausa con el mouse encima, con foco de teclado, con la pestaña oculta y con un botón visible de pausa/reanudar (WCAG 2.2.2); se detiene al elegir una miniatura; no rota con `prefers-reduced-motion`; el texto se anuncia a lectores de pantalla solo tras una elección manual; precarga la foto siguiente. Nuevo `components/shared/WhatsAppIcon.tsx` (SVG propio, sin dependencias) en el botón flotante, tarjeta de catálogo, ficha, navbar y menú móvil. Decisión «nothing autoplays» revertida a pedido del owner, con los resguardos anteriores. |
+| **Impacto**     | Solo UI cliente. Sin cambios en Sanity, APIs, rutas ni dependencias. |
+| **Siguiente paso** | Push de `main` y despliegue (`build-destino` + `deploy-app`) solo con pedido y autorización del owner. |
+| **Referencias** | `__tests__/heroAutoplay.test.tsx` (6), `__tests__/whatsappIcon.test.tsx` (2); tsc, lint y 126 tests en verde; Playwright: rota, pausa con hover y botón, se detiene al elegir, sin rotación con reduced motion, sin scroll horizontal a 320 px. |
+
+---
+
 ### LOG-20261208-007
 
 | Campo | Valor |

@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { Bars3Icon, PhoneIcon, ClockIcon } from '@heroicons/react/24/outline'
 import { Button } from '@/components/ui/button'
 import MobileNav from './MobileNav'
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon'
 import siteConfig from '@/config'
 
 export default function Navbar() {
@@ -96,6 +97,7 @@ export default function Navbar() {
                   rel="noopener noreferrer"
                   aria-label="Consultar por WhatsApp"
                 >
+                  <WhatsAppIcon className="mr-2 h-4 w-4" />
                   Consultar por WhatsApp
                 </a>
               </Button>

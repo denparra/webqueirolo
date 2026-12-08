@@ -18,7 +18,7 @@ import {
 import { HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid' // Added
 import { useFavorites } from '@/store/useFavorites' // Added
 import { useCompare } from '@/store/useCompare' // Added
-import { ChatBubbleLeftRightIcon } from '@heroicons/react/24/solid'
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon'
 import { VehicleStatusBadge } from './VehicleStatusBadge'
 
 interface VehicleCardProps {
@@ -160,7 +160,7 @@ export function VehicleCard({ vehicle, priority = false }: VehicleCardProps) {
                             className="border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white shrink-0"
                         >
                             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp">
-                                <ChatBubbleLeftRightIcon className="h-4 w-4" />
+                                <WhatsAppIcon className="h-4 w-4" />
                             </a>
                         </Button>
                     </div>
