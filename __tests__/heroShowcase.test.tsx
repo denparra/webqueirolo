@@ -39,4 +39,11 @@ describe('HeroShowcase', () => {
         expect(renderToStaticMarkup(<HeroShowcase vehicles={[unit(1)]} />)).not.toContain('aria-pressed')
         expect(renderToStaticMarkup(<HeroShowcase vehicles={[]} />)).toBe('')
     })
+
+    it('reserves the information panel for all rotating units without exposing inactive content', () => {
+        const html = renderToStaticMarkup(<HeroShowcase vehicles={[unit(1), unit(2)]} />)
+        expect(html).toContain('data-hero-info-reserve')
+        expect(html).toContain('aria-hidden="true"')
+        expect(html).toContain('Brand2 Model2')
+    })
 })

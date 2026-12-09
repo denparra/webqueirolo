@@ -41,7 +41,7 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
     }, [])
 
     const active = canRotate && rotating && !hovered && !focused && !hidden
-    const showProgress = canRotate && motionAllowed
+    const showProgress = units.length > 1 && motionAllowed
 
     useEffect(() => {
         if (!active) return
@@ -103,27 +103,31 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
                             )}
                         </div>
 
-                        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t-4 border-gray-900 p-4 sm:p-5" aria-live={chosen ? 'polite' : 'off'}>
+                        <div className="grid" data-hero-info-reserve aria-live={chosen ? 'polite' : 'off'}>
+                        {units.map((item, index) => (
+                        <div key={item.id} aria-hidden={index !== selected ? true : undefined} className={`col-start-1 row-start-1 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t-4 border-gray-900 p-4 sm:p-5 ${index !== selected ? 'invisible' : ''}`}>
                             <div className="min-w-0">
-                                <p className="display text-xl text-gray-900 sm:text-2xl">{name}</p>
+                                <p className="display text-xl text-gray-900 sm:text-2xl">{item.brand} {item.model}</p>
                                 <p className="mt-1 text-sm tabular-nums text-gray-600">
-                                    {[unit.version, unit.year, formatKilometers(unit.km)].filter(Boolean).join(' · ')}
+                                    {[item.version, item.year, formatKilometers(item.km)].filter(Boolean).join(' · ')}
                                 </p>
                             </div>
                             <div className="flex items-center gap-4">
-                                <p className="display text-2xl tabular-nums text-primary-700 sm:text-3xl">{formatCurrency(unit.price)}</p>
+                                <p className="display text-2xl tabular-nums text-primary-700 sm:text-3xl">{formatCurrency(item.price)}</p>
                                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-900 text-white transition-transform motion-safe:group-hover:translate-x-1">
                                     <ArrowRightIcon className="h-5 w-5" aria-hidden="true" />
                                     <span className="sr-only">Ver este auto</span>
                                 </span>
                             </div>
                         </div>
+                        ))}
+                        </div>
                     </Link>
                 </div>
             </div>
 
             {showProgress && (
-                <div data-hero-progress aria-hidden="true" className="mt-6 h-[3px] overflow-hidden rounded-full bg-gray-300">
+                <div data-hero-progress={chosen ? undefined : true} aria-hidden="true" className={`mt-6 h-[3px] overflow-hidden rounded-full bg-gray-300 ${chosen ? 'invisible' : ''}`}>
                     <span
                         key={`${selected}-${active}`}
                         className={`block h-full origin-left bg-primary-500 ${active ? 'hero-progress' : 'scale-x-0'}`}
@@ -135,7 +139,9 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
             {units.length > 1 && (
                 <div className={`${showProgress ? 'mt-4' : 'mt-7'} flex items-center gap-2 sm:gap-3`}>
                 {showProgress && (
-                    <RotationToggle rotating={rotating} onToggle={() => setRotating((value) => !value)} />
+                    <div className={chosen ? 'invisible' : ''} aria-hidden={chosen ? true : undefined}>
+                        <RotationToggle rotating={rotating} onToggle={() => setRotating((value) => !value)} />
+                    </div>
                 )}
                 <div className="grid flex-1 grid-cols-4 gap-2 sm:gap-3" role="group" aria-label="Autos destacados en exhibición">
                     {units.map((option, index) => (

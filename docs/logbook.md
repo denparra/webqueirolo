@@ -10,6 +10,19 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261209-001
+
+| Campo | Valor |
+|---|---|
+| ID | LOG-20261209-001 |
+| Fecha | 2026-12-09 |
+| Tipo | ACTION |
+| Contexto | La rotación del hero desplazaba el texto izquierdo al variar la altura de los datos del vehículo. |
+| Acuerdo/resultado | Se reserva en una cuadrícula el espacio del panel más alto y se conserva el espacio de controles tras seleccionar manualmente. |
+| Impacto | Portada; sin cambios a datos ni rutas. |
+| Siguiente paso | Preparar publicación por digest y confirmar despliegue. |
+| Referencias | components/home/HeroShowcase.tsx; __tests__/heroShowcase.test.tsx. Jest 132 pruebas, lint y TypeScript sin errores. Playwright con Chrome: dos cambios automáticos sin desplazamiento y selección manual a 320, 390, 768 y 1440 px sin desbordamiento horizontal. |
+
 ### LOG-20261208-012
 
 | Campo           | Valor |
