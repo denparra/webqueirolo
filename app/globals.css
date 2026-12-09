@@ -87,6 +87,20 @@
   }
 }
 
+/*
+ * Desktop hero: size the showcase from the viewport height so the thumbnails stay on screen.
+ * 312px covers the header, the hero padding and everything under the 4:3 photo.
+ * 48vw keeps room for the headline on narrow desktops; 24rem is the floor on very short ones.
+ */
+@media (min-width: 1024px) {
+  .hero-showcase {
+    width: min(36rem, 48vw, max(24rem, calc((100vh - 312px) * 4 / 3)));
+    width: min(36rem, 48vw, max(24rem, calc((100svh - 312px) * 4 / 3)));
+    max-width: none;
+    margin: 0;
+  }
+}
+
 /* Hero showroom backdrop: a blurred copy of the car on display, and the rotation timer. */
 .hero-glow {
   filter: blur(48px) saturate(1.4);

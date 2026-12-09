@@ -10,6 +10,19 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261209-004
+
+| Campo | Valor |
+|---|---|
+| ID | LOG-20261209-004 |
+| Fecha | 2026-12-09 |
+| Tipo | ACTION |
+| Contexto | En PC la portada no cabía en pantallas bajas (a 1450×715 las miniaturas quedaban fuera) y el texto se veía desequilibrado. |
+| Acuerdo/resultado | Solo desde 1024 px: la tarjeta se dimensiona según el alto de la pantalla, nombre y precio comparten franja, las miniaturas son más bajas y las columnas quedan centradas. |
+| Impacto | Móvil sin cambios (misma altura que producción a 390 y 320 px). Rama `feat/hero-desktop-fit`. |
+| Siguiente paso | Owner aprobó publicar: construir la imagen de main, desplegar en el VPS y verificar desde fuera. |
+| Referencias | 132 pruebas, lint y TypeScript en verde; medido en navegador entre 320 y 1920 px, sin desborde horizontal. |
+
 ### LOG-20261209-003
 
 | Campo | Valor |
