@@ -62,7 +62,7 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
 
     return (
         <div
-            className="mx-auto w-full max-w-xl lg:mr-0"
+            className="hero-showcase mx-auto w-full max-w-xl"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onFocus={() => setFocused(true)}
@@ -105,15 +105,15 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
 
                         <div className="grid" data-hero-info-reserve aria-live={chosen ? 'polite' : 'off'}>
                         {units.map((item, index) => (
-                        <div key={item.id} aria-hidden={index !== selected ? true : undefined} className={`col-start-1 row-start-1 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t-4 border-gray-900 p-4 sm:p-5 ${index !== selected ? 'invisible' : ''}`}>
+                        <div key={item.id} aria-hidden={index !== selected ? true : undefined} className={`col-start-1 row-start-1 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t-4 border-gray-900 p-4 sm:p-5 lg:flex-nowrap lg:items-center lg:gap-x-4 lg:border-t-[3px] lg:px-4 lg:py-2.5 ${index !== selected ? 'invisible' : ''}`}>
                             <div className="min-w-0">
-                                <p className="display text-xl text-gray-900 sm:text-2xl">{item.brand} {item.model}</p>
-                                <p className="mt-1 text-sm tabular-nums text-gray-600">
+                                <p className="display text-xl text-gray-900 sm:text-2xl lg:text-lg lg:leading-tight">{item.brand} {item.model}</p>
+                                <p className="mt-1 text-sm tabular-nums text-gray-600 lg:mt-0.5 lg:text-xs">
                                     {[item.version, item.year, formatKilometers(item.km)].filter(Boolean).join(' · ')}
                                 </p>
                             </div>
-                            <div className="flex items-center gap-4">
-                                <p className="display text-2xl tabular-nums text-primary-700 sm:text-3xl">{formatCurrency(item.price)}</p>
+                            <div className="flex items-center gap-4 lg:shrink-0">
+                                <p className="display text-2xl tabular-nums text-primary-700 sm:text-3xl lg:whitespace-nowrap lg:text-[22px]">{formatCurrency(item.price)}</p>
                                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-900 text-white transition-transform motion-safe:group-hover:translate-x-1">
                                     <ArrowRightIcon className="h-5 w-5" aria-hidden="true" />
                                     <span className="sr-only">Ver este auto</span>
@@ -127,7 +127,7 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
             </div>
 
             {showProgress && (
-                <div data-hero-progress={chosen ? undefined : true} aria-hidden="true" className={`mt-6 h-[3px] overflow-hidden rounded-full bg-gray-300 ${chosen ? 'invisible' : ''}`}>
+                <div data-hero-progress={chosen ? undefined : true} aria-hidden="true" className={`mt-6 h-[3px] overflow-hidden rounded-full bg-gray-300 lg:mt-3 ${chosen ? 'invisible' : ''}`}>
                     <span
                         key={`${selected}-${active}`}
                         className={`block h-full origin-left bg-primary-500 ${active ? 'hero-progress' : 'scale-x-0'}`}
@@ -137,7 +137,7 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
             )}
 
             {units.length > 1 && (
-                <div className={`${showProgress ? 'mt-4' : 'mt-7'} flex items-center gap-2 sm:gap-3`}>
+                <div className={`${showProgress ? 'mt-4' : 'mt-7'} flex items-center gap-2 sm:gap-3 lg:mt-3`}>
                 {showProgress && (
                     <div className={chosen ? 'invisible' : ''} aria-hidden={chosen ? true : undefined}>
                         <RotationToggle rotating={rotating} onToggle={() => setRotating((value) => !value)} />
@@ -155,7 +155,7 @@ export function HeroShowcase({ vehicles }: { vehicles: FeaturedVehicle[] }) {
                                 setSwapped(true)
                                 setChosen(true)
                             }}
-                            className={`relative aspect-[4/3] overflow-hidden rounded-md bg-studio transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 ${index === selected ? 'ring-2 ring-gray-900 ring-offset-2' : 'opacity-60 hover:opacity-100'}`}
+                            className={`relative aspect-[4/3] overflow-hidden rounded-md bg-studio transition-opacity lg:aspect-auto lg:h-[52px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 ${index === selected ? 'ring-2 ring-gray-900 ring-offset-2' : 'opacity-60 hover:opacity-100'}`}
                         >
                             {option.image && <Image src={option.image} alt="" fill className="object-cover" sizes="160px" />}
                         </button>

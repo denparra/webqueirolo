@@ -10,8 +10,8 @@ export async function HeroSection() {
   return (
     <>
       <section className="overflow-hidden bg-studio">
-        <div className="container mx-auto grid items-center gap-12 px-4 py-10 lg:grid-cols-12 lg:gap-10 lg:py-9">
-          <div className={vehicles.length > 0 ? 'lg:col-span-5' : 'lg:col-span-8'}>
+        <div className={`container mx-auto grid items-center gap-12 px-4 py-10 ${vehicles.length > 0 ? 'lg:max-w-[75rem] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-[clamp(2rem,5vw,5rem)] lg:py-[clamp(1rem,calc(5svh_-_1.25rem),3rem)]' : 'lg:grid-cols-12 lg:gap-10 lg:py-9'}`}>
+          <div className={vehicles.length > 0 ? undefined : 'lg:col-span-8'}>
             <p data-hero-credential className="mb-4 flex items-center gap-2">
               <span className="sr-only">Más de 60 años</span>
               <span aria-hidden="true" className="flex gap-0.5 font-mono text-2xl font-bold text-white">
@@ -38,7 +38,7 @@ export async function HeroSection() {
           </div>
 
           {vehicles.length > 0 && (
-            <div className="lg:col-span-7">
+            <div>
               <HeroShowcase vehicles={vehicles} />
             </div>
           )}
