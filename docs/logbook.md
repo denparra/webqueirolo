@@ -10,6 +10,32 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261209-003
+
+| Campo | Valor |
+|---|---|
+| ID | LOG-20261209-003 |
+| Fecha | 2026-12-09 |
+| Tipo | ACTION |
+| Contexto | Aprobación de la portada 4A fija. |
+| Acuerdo/resultado | Signo «+» rojo sin fondo; sin banner rotativo. |
+| Impacto | Solo cambia la presentación de la columna izquierda. |
+| Siguiente paso | Construir la imagen de main y verificar la portada tras el despliegue. |
+| Referencias | LOG-20261209-002; prueba del signo falló antes del ajuste; después pasaron 132 pruebas, lint y TypeScript. |
+
+### LOG-20261209-002
+
+| Campo | Valor |
+|---|---|
+| ID | LOG-20261209-002 |
+| Fecha | 2026-12-09 |
+| Tipo | ACTION |
+| Contexto | Vista local de la propuesta 4A para la portada. |
+| Acuerdo/resultado | Credencial estilo odómetro y texto breve, en rama de vista previa; sin publicación. |
+| Impacto | Columna izquierda de la portada. |
+| Siguiente paso | Revisión visual por el owner; decidir si se conserva o ajusta. |
+| Referencias | components/home/HeroSection.tsx; Jest 132, lint y TypeScript correctos. |
+
 ### LOG-20261209-001
 
 | Campo | Valor |

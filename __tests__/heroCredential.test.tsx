@@ -7,10 +7,14 @@ import { HeroSection } from '@/components/home/HeroSection'
 jest.mock('@/lib/featured-vehicles', () => ({ getFeaturedVehicles: jest.fn().mockResolvedValue([]) }))
 
 describe('HeroSection credential line', () => {
-    it('shows the years and place above the headline instead of the red brand label', async () => {
+    it('shows a static years credential with a standalone red plus and local copy', async () => {
         const html = renderToStaticMarkup(await HeroSection())
         expect(html).toContain('data-hero-credential')
-        expect(html).toContain('Más de 60 años · Lo Barnechea')
+        const plusClasses = html.match(/<span class="([^"]*)">\+<\/span>/)?.[1] ?? ''
+        expect(plusClasses).toContain('text-primary-700')
+        expect(plusClasses).not.toMatch(/\bbg-/)
+        expect(html).toContain('Más de 60 años')
+        expect(html).toContain('Compra o consigna tu auto en Lo Barnechea.')
         expect(html).not.toContain('text-primary-700">Queirolo Autos')
     })
 
