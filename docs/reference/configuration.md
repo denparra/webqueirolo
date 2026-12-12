@@ -27,6 +27,13 @@ El archivo real es `config.ts` en la raiz del proyecto. No existe `config.js` co
 
 ## Admin e inventario
 
+El catálogo CSV para Watul requiere la variable privada de servidor `CATALOG_FEED_KEY`.
+Sin ella la ruta responde 503; configúrela fuera del repositorio y no registre ni comparta
+la URL con clave en registros o canales públicos. La rotación exige actualizar Watul.
+La clave en la consulta podría aparecer en registros de proxies o del servidor: revisar
+su configuración antes de publicar. Los valores que puedan interpretarse como fórmulas
+se exportan con un apóstrofo inicial; verificar compatibilidad con el consumidor.
+
 Los vehiculos no se editan en `config.ts`.
 
 - Flujo recomendado: `/admin`.
