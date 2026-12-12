@@ -10,10 +10,22 @@ Sitio web Next.js para Queirolo Autos, enfocado en inventario de vehiculos, fich
 | Inventario | Sanity es la fuente de verdad; mock data solo como fallback de desarrollo |
 | Admin privado | Implementado en `/admin` para crear, editar, eliminar y ordenar vehiculos |
 | Studio tecnico | Retirado; la operacion se realiza desde `/admin` |
+| Catalogo CSV | `/catalogo.csv?clave=...` entrega los vehiculos disponibles para que Watul los lea; en produccion desde 2026-12-11 |
 | Leads | Formularios abren WhatsApp con mensaje precargado; endpoint n8n queda preparado pero no es canal activo |
 | Validacion | Ejecutar `npm run lint`, `npm run test` y `npx tsc --noEmit --pretty false` antes de integrar cambios |
 
 ## Ultimas mejoras importantes
+
+### Catalogo CSV para Watul (`odd/tasks/catalogo-csv.md`)
+
+- Por que: Watul necesita el inventario actualizado sin planillas manuales; Sanity sigue siendo la unica fuente.
+- Solo vehiculos disponibles, sin datos inventados (precio, anio o kilometraje desconocidos quedan vacios).
+- Protegido con `CATALOG_FEED_KEY`: sin la variable responde 503; con clave incorrecta, 401.
+- La clave va en la URL porque Watul solo necesita un enlace; el proxy la oculta en sus registros.
+
+### Portada de inicio en escritorio
+
+- La galeria del hero se ajusta al alto de la pantalla para que las miniaturas no queden fuera; en movil no cambia.
 
 ### Admin privado de vehiculos (`IMP-20260614-001`)
 
@@ -49,6 +61,7 @@ Sitio web Next.js para Queirolo Autos, enfocado en inventario de vehiculos, fich
 | `/nosotros` | Historia/equipo |
 | `/contacto` | Datos de contacto y mapa |
 | `/admin` | Admin privado de vehiculos |
+| `/catalogo.csv` | Catalogo disponible en CSV, protegido por clave |
 | `/sitemap.xml` | Sitemap desde Sanity; excluye vendidos segun politica SEO vigente |
 | `/robots.txt` | Robots |
 
@@ -125,6 +138,14 @@ ADMIN_SESSION_SECRET=replace_with_long_random_secret
 SANITY_API_WRITE_TOKEN=replace_with_server_only_sanity_token
 ```
 
+### Catalogo CSV (server-only)
+
+```env
+CATALOG_FEED_KEY=replace_with_64_hex_characters
+```
+
+Usar solo letras, numeros, `-` o `_` (viaja en una URL). Cambiarla obliga a actualizar el enlace en Watul.
+
 ### Opcionales
 
 ```env
@@ -140,6 +161,14 @@ Notas criticas:
 - `ADMIN_PASSWORD_HASH` es SHA-256 hex de la contrasena real, no la contrasena plana.
 - En desarrollo, si faltan env vars de Sanity, el frontend puede usar `mockVehicles`; en produccion debe fallar rapido para no publicar datos falsos.
 - **No definir `NODE_ENV` en EasyPanel.** Nixpacks inyecta las variables del servicio tambien en build; con `NODE_ENV=production`, `npm ci` saltea las devDependencies y `next build` falla. `next build` y `next start` ya fijan `production` por si mismos. El `.npmrc` de la raiz (`include=dev`) protege el build; no borrarlo. Detalle en `docs/reference/deuda-tecnica.md`.
+
+## Produccion
+
+- El sitio corre en un VPS propio como contenedor (`Dockerfile`), detras de Caddy.
+- Publicar es manual: merge a `main`, Action `build-destino` (construye la imagen) y despliegue de ese digest en el servidor. Un `git push` no despliega.
+- Las variables privadas viven cifradas en el servidor; las `NEXT_PUBLIC_*` se definen en GitHub y exigen reconstruir.
+- Una variable privada nueva necesita tres cosas: cargar el secreto, nombrarla en el `compose.yaml` del servidor y redesplegar.
+- El procedimiento operativo vive en la documentacion privada de infraestructura, no en este repositorio.
 
 ## Flujo de uso del admin
 
@@ -188,6 +217,8 @@ Checklist manual:
 | Quiero cambiar portada | Entrar a editar vehiculo y mover la imagen deseada al primer lugar |
 | Publique duplicado | Usar eliminar desde listado/edicion en `/admin`; se borra el documento, no los assets del asset manager |
 | Veo mock data | Revisar `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, sin comillas, y rebuild en deploy |
+| `/catalogo.csv` responde 503 | Falta `CATALOG_FEED_KEY` en el servidor o Sanity no responde |
+| `/catalogo.csv` responde 401 | La clave del enlace no coincide con la del servidor |
 | Sitemap no cambia | `app/sitemap.ts` consume Sanity; verificar datos publicados y entorno de deploy |
 | Formularios no envian por backend | Hoy el canal activo es WhatsApp; n8n esta preparado pero no activado como flujo principal |
 

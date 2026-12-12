@@ -17,6 +17,7 @@ Ultimas mejoras relevantes:
 - Descripcion de ficha visible y compatible con texto antiguo + Portable Text basico.
 - Leads publicos siguen usando WhatsApp como canal activo; n8n esta preparado pero no activado como flujo principal.
 - APIs existentes: `/api/health`, `/api/calculate-loan` y `/api/submit-lead`.
+- `/catalogo.csv` publicado para Watul (vehiculos disponibles, protegido por clave).
 - Fotos reales de inventario viven en assets de Sanity; `public/images/vehicles/` es fallback de desarrollo.
 
 ## Reglas criticas
@@ -58,6 +59,7 @@ npm run start
 | `/api/health` | Health check |
 | `/api/calculate-loan` | Calculo de credito validado con Zod |
 | `/api/submit-lead` | Validacion/rate limit y webhook n8n opcional |
+| `/catalogo.csv` | Feed CSV para Watul, requiere `?clave=` |
 
 ## Estructura clave
 
@@ -95,6 +97,12 @@ ADMIN_SESSION_SECRET=replace_with_long_random_secret
 SANITY_API_WRITE_TOKEN=replace_with_server_only_sanity_token
 ```
 
+Catalogo CSV para Watul (server-only, sin comillas; solo letras, numeros, `-` o `_`):
+
+```env
+CATALOG_FEED_KEY=replace_with_64_hex_characters
+```
+
 Opcional:
 
 ```env
@@ -108,6 +116,8 @@ Notas:
 - `SANITY_API_WRITE_TOKEN` es server-only.
 - `ADMIN_PASSWORD_HASH` es SHA-256 hex, no password plano.
 - Sin env vars de Sanity, desarrollo puede caer a mock; produccion debe fallar rapido.
+- Deploy manual (merge a `main`, Action `build-destino`, despliegue del digest); un `git push` no despliega.
+- Una variable privada nueva exige secreto, linea en el `compose.yaml` del servidor y redespliegue, sin reescribir los demas secretos (procedimiento en la documentacion privada de infraestructura).
 
 ## Troubleshooting rapido
 
@@ -119,6 +129,7 @@ Notas:
 | Portada incorrecta | Editar vehiculo y mover la imagen deseada al primer lugar |
 | Duplicado publicado | Eliminar el documento desde `/admin`; los assets quedan en Sanity |
 | Mock data en catalogo | Revisar `NEXT_PUBLIC_SANITY_PROJECT_ID/DATASET`, sin comillas, y rebuild en deploy |
+| `/catalogo.csv` 503 o 401 | 503: falta `CATALOG_FEED_KEY` o fallo Sanity; 401: la clave no coincide |
 | Formularios no llegan por backend | Canal activo es WhatsApp; n8n esta preparado pero no activo |
 
 ## Practicas para agentes IA
