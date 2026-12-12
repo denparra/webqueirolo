@@ -17,6 +17,7 @@ Este documento es el panorama tecnico del sitio Queirolo Autos. Describe el esta
 | Dominio canonico | `https://www.queirolo.cl` y redireccion apex -> `www` en `middleware.ts` |
 | Fuente de inventario | Sanity, tipo de documento `vehicle` |
 | Canal publico de leads | WhatsApp desde los formularios |
+| Feed para terceros | `/catalogo.csv` (vehiculos disponibles, con clave) para Watul |
 | Canal futuro preparado | `POST /api/submit-lead` puede reenviar a n8n si existe `N8N_LEAD_WEBHOOK_URL` |
 | Administracion | `/admin` privado para crear, editar, eliminar y ordenar vehiculos |
 | CMS tecnico | Sanity gestionado fuera de la aplicacion; la operacion diaria usa `/admin` |
@@ -88,6 +89,7 @@ Este documento es el panorama tecnico del sitio Queirolo Autos. Describe el esta
 | Endpoint | Metodo | Estado y responsabilidad |
 |----------|--------|--------------------------|
 | `/api/health` | GET | Health check de la aplicacion |
+| `/catalogo.csv` | GET | CSV de vehiculos disponibles; `?clave=` contra `CATALOG_FEED_KEY`; 401/503; sin cache |
 | `/api/calculate-loan` | POST | Valida y calcula cuota, total e intereses con Zod |
 | `/api/submit-lead` | POST | Valida leads, aplica honeypot y rate limit en memoria; reenvia a n8n si esta configurado o registra en logs |
 
@@ -142,6 +144,10 @@ Variables privadas del admin:
 - `ADMIN_SESSION_SECRET`
 - `SANITY_API_WRITE_TOKEN`
 
+Feed de catalogo (server-only):
+
+- `CATALOG_FEED_KEY`
+
 Integraciones opcionales:
 
 - `NEXT_PUBLIC_GA_MEASUREMENT_ID`
@@ -158,6 +164,14 @@ Variables que NO deben definirse en el hosting:
 - `BUILD_ID`. Ver la anti-deuda de `generateBuildId` en `docs/reference/deuda-tecnica.md`.
 
 Nunca documentar valores reales de secretos, incluir `.env.local` en commits ni convertir tokens server-only en `NEXT_PUBLIC_*`. Los cambios `NEXT_PUBLIC_*` requieren rebuild porque se resuelven en build time.
+
+## Produccion
+
+- El sitio corre en un VPS propio como contenedor (`Dockerfile`), detras de Caddy.
+- Publicar es manual: merge a `main`, Action `build-destino` (construye la imagen) y despliegue de ese digest en el servidor. Un `git push` no despliega.
+- Las variables privadas viven cifradas en el servidor; las `NEXT_PUBLIC_*` se definen en GitHub y exigen reconstruir.
+- Una variable privada nueva necesita tres cosas: cargar el secreto, nombrarla en el `compose.yaml` del servidor y redesplegar.
+- El procedimiento operativo vive en la documentacion privada de infraestructura, no en este repositorio.
 
 ## Documentacion y fuentes de verdad
 

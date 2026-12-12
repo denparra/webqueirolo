@@ -10,6 +10,58 @@ Registra solo cambios relevantes (no ruido operativo cotidiano).
 
 ## Entradas
 
+### LOG-20261211-003
+
+| Campo | Valor |
+|---|---|
+| ID | LOG-20261211-003 |
+| Fecha | 2026-12-11 |
+| Tipo | DECISION |
+| Contexto | Sincronizar la documentación con lo publicado y dejar registrado el porqué. |
+| Acuerdo/resultado | README, AGENTS.md, CLAUDE.md y referencias documentan `/catalogo.csv`, `CATALOG_FEED_KEY` y el despliegue manual. Las variables privadas se agregan de a una sin reescribir las demás. La clave va en la URL y el proxy la oculta en sus registros. |
+| Impacto | Solo documentación. El detalle operativo queda en los repositorios privados de infraestructura porque este repositorio es público. |
+| Siguiente paso | Confirmar que Watul lee el catálogo. |
+| Referencias | LOG-20261211-001, LOG-20261211-002; odd/tasks/catalogo-csv.md. |
+
+### LOG-20261211-002
+
+| Campo | Valor |
+|---|---|
+| ID | LOG-20261211-002 |
+| Fecha | 2026-12-11 |
+| Tipo | ACTION |
+| Contexto | Publicación del catálogo CSV (`main` `c40bd5a`) con `CATALOG_FEED_KEY`, autorizada por el owner. |
+| Acuerdo/resultado | Imagen `sha256:62a696b54629e90e46dcba7762a93e2bef7ecf136a36501a9b41acf3d019bd46` en producción; los demás secretos no cambiaron. |
+| Impacto | `/catalogo.csv` responde 401 sin clave y 200 con ella. |
+| Siguiente paso | Entregar el enlace a Watul. El proxy ya oculta la clave en sus registros (verificado el mismo día). |
+| Referencias | LOG-20261211-001; build run 48910908022. Imagen anterior: `sha256:ad4892c587f1ea3243f900cee157e2a06de2ff1e8137902a489735a61729d173`. |
+
+### LOG-20261211-001
+
+| Campo | Valor |
+|---|---|
+| ID | LOG-20261211-001 |
+| Fecha | 2026-12-11 |
+| Tipo | ACTION |
+| Contexto | Catálogo CSV para Watul autorizado por el owner. |
+| Acuerdo/resultado | Ruta protegida y exportación de vehículos disponibles en rama local. |
+| Impacto | Nueva variable privada CATALOG_FEED_KEY; sin cambios de datos ni despliegue. |
+| Siguiente paso | Revisión de seguridad y configuración por el owner antes de publicar. |
+| Referencias | odd/tasks/catalogo-csv.md; Jest 135 pruebas, lint y TypeScript correctos. |
+
+### LOG-20261209-005
+
+| Campo | Valor |
+|---|---|
+| ID | LOG-20261209-005 |
+| Fecha | 2026-12-09 |
+| Tipo | ACTION |
+| Contexto | Despliegue autorizado por el owner de la portada ajustada en PC (`main` `1d964ee`). |
+| Acuerdo/resultado | Imagen `sha256:ad4892c587f1ea3243f900cee157e2a06de2ff1e8137902a489735a61729d173` en producción; contenedor saludable. |
+| Impacto | En PC las miniaturas caben en la pantalla; móvil sin cambios. |
+| Siguiente paso | Ninguno. Vuelta atrás: imagen anterior `sha256:f05920efef59342a1956441fcc462da0f84dfc7a98c7b5a3d4f25b9fbfe198eb`. |
+| Referencias | LOG-20261209-004; build run 48431712996; verificado desde fuera: rutas principales 200, rotación activa, sin errores de consola ni desborde horizontal. |
+
 ### LOG-20261209-004
 
 | Campo | Valor |

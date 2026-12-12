@@ -38,6 +38,7 @@ Routes:
 - `/admin` admin privado del owner para alta/edicion/eliminacion de vehiculos sobre Sanity
 - `/sitemap.xml` y `/robots.txt` desde `app/sitemap.ts` y `app/robots.ts`
 - `/api/health`, `/api/calculate-loan` y `/api/submit-lead` son endpoints HTTP en `app/api/`
+- `/catalogo.csv` feed CSV de vehiculos disponibles para Watul, protegido con `?clave=` (`app/catalogo.csv/route.ts`, `lib/catalogCsv.ts`)
 - `/privacidad`, `/politica-de-privacidad`, `/terminos`, `/terminos-y-condiciones` y `/eliminacion-de-datos` son paginas legales existentes
 
 Sanity:
@@ -72,6 +73,9 @@ Required for private `/admin` vehicle management:
 - `ADMIN_SESSION_SECRET` (long random secret for signed admin cookies)
 - `SANITY_API_WRITE_TOKEN` (server-only Sanity token with write access)
 
+Required for the Watul CSV feed:
+- `CATALOG_FEED_KEY` (server-only; letters, digits, `-` or `_` because it travels in the URL; never log or commit it)
+
 Example `.env.local` (placeholders, no quotes):
 ```env
 NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
@@ -82,12 +86,17 @@ ADMIN_USERNAME=admin
 ADMIN_PASSWORD_HASH=replace_with_sha256_hex
 ADMIN_SESSION_SECRET=replace_with_long_random_secret
 SANITY_API_WRITE_TOKEN=replace_with_server_only_sanity_token
+CATALOG_FEED_KEY=replace_with_64_hex_characters
 ```
 
 Notes:
 - `NEXT_PUBLIC_*` is build-time; changes require a rebuild in deploy.
 - Avoid quoted env values; VPS setups with quotes can break Sanity config (see `lib/sanity.ts` cleanEnvVar).
 - `/admin` write operations require `SANITY_API_WRITE_TOKEN`; never expose it as `NEXT_PUBLIC_*`.
+
+Production:
+- Deploy is manual (merge to `main`, `build-destino` Action, deploy that image digest); a `git push` does not deploy.
+- A new server-only variable needs the secret, its line in the server `compose.yaml` and a redeploy. Never overwrite the other secrets; the procedure lives in the private infrastructure docs.
 
 ## Coding Style & Naming Conventions
 - Use TypeScript/TSX and follow existing file naming (`PascalCase` for React components, `kebab-case` for route folders).
